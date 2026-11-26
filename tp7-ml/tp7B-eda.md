@@ -23,15 +23,28 @@ La clase está desbalanceada: ~89 % no peligrosa (0), ~11 % peligrosa (1).
 
 ## 3a) Histograma de `circ_tronco_cm`
 
-![eda-03-a-bins10](figures/eda-03-a-bins10.png)
+Se usaron tres reglas para elegir el número de bins: **Sturges** y **raíz
+cuadrada** (vistas en clase) y **Freedman–Diaconis** (investigada).
 
-![eda-03-a-bins30](figures/eda-03-a-bins30.png)
+| Regla | Bins |
+|-------|-----:|
+| Sturges | 16 |
+| Raíz cuadrada | 160 |
+| Freedman–Diaconis | 76 |
 
-![eda-03-a-bins60](figures/eda-03-a-bins60.png)
+![eda-03-a-sturges](figures/eda-03-a-sturges.png)
+
+![eda-03-a-sqrt](figures/eda-03-a-sqrt.png)
+
+![eda-03-a-fd](figures/eda-03-a-fd.png)
 
 ## 3b) Histograma separado por clase
 
-![eda-03-b-class](figures/eda-03-b-class.png)
+![eda-03-b-sturges](figures/eda-03-b-sturges.png)
+
+![eda-03-b-sqrt](figures/eda-03-b-sqrt.png)
+
+![eda-03-b-fd](figures/eda-03-b-fd.png)
 
 ## 3c) Variable categórica `circ_tronco_cm_cat`
 
