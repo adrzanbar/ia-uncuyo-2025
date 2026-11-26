@@ -48,8 +48,11 @@ cuadrada** (vistas en clase) y **Freedman–Diaconis** (investigada).
 
 ## 3c) Variable categórica `circ_tronco_cm_cat`
 
-Cortes elegidos por inspección del histograma: **62,5 / 125 / 187,5 cm**
-(cuatro bandas iguales sobre el rango 0–250).
+Se generaron dos versiones: una por inspección del histograma y otra con Jenks.
+
+### Por inspección
+
+Cortes: **62,5 / 125 / 187,5 cm** (cuatro bandas iguales sobre el rango 0–250).
 
 | Categoría | Rango (cm) | Frecuencia |
 |-----------|------------|-----------:|
@@ -58,13 +61,23 @@ Cortes elegidos por inspección del histograma: **62,5 / 125 / 187,5 cm**
 | alto      | 125 – 187,5| 7.904 |
 | muy alto  | 187,5 – 500| 2.709 |
 
-Guardado en `data/arbolado-mendoza-dataset-circ_tronco_cm-train.csv`.
+![eda-03-c-eye](figures/eda-03-c-eye.png)
 
-### Comparación con Jenks
+### Por Jenks
 
-Jenks elige los cortes que minimizan la suma de cuadrados dentro de cada grupo
-(SSE). Da **66 / 127 / 187 cm**, con SSE 10,10 M contra 10,15 M de los cortes por
-inspección (0,4 % menos). Como los cortes son casi iguales, se mantienen los de
-inspección.
+Cortes: **66 / 127 / 187 cm** (minimizan el SSE dentro de cada grupo).
 
-![eda-03-c-cat](figures/eda-03-c-cat.png)
+| Categoría | Rango (cm) | Frecuencia |
+|-----------|------------|-----------:|
+| bajo      | 0,1 – 66   | 7.368 |
+| medio     | 66 – 127   | 7.660 |
+| alto      | 127 – 187  | 7.793 |
+| muy alto  | 187 – 500  | 2.709 |
+
+![eda-03-c-jenks](figures/eda-03-c-jenks.png)
+
+### Comparación
+
+SSE inspección: 10,15 M; SSE Jenks: 10,10 M (0,4 % menos). Ambas versiones
+quedan en `data/arbolado-mendoza-dataset-circ_tronco_cm-train.csv` como
+`circ_tronco_cm_cat` y `circ_tronco_cm_cat_jenks`.
