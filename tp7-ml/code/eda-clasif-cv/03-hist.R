@@ -1,4 +1,5 @@
 library(ggplot2)
+library(dplyr)
 library(Ckmeans.1d.dp)
 
 df <- read.csv(file.path("..", "..", "data", "arbolado-mendoza-dataset-train.csv"),
@@ -35,8 +36,9 @@ ggsave(file.path(fig_dir, "eda-03-b-fd.png"), p)
 
 # c - by eye
 cuts_eye <- c(62.5, 125, 187.5)
-df$circ_tronco_cm_cat <- cut(df$circ_tronco_cm, c(-Inf, cuts_eye, Inf),
-                             labels = c("bajo", "medio", "alto", "muy alto"))
+df <- df %>%
+  mutate(circ_tronco_cm_cat = cut(circ_tronco_cm, c(-Inf, cuts_eye, Inf),
+                                  labels = c("bajo", "medio", "alto", "muy alto")))
 
 p <- ggplot(df, aes(x = circ_tronco_cm_cat)) + geom_bar()
 ggsave(file.path(fig_dir, "eda-03-c-eye.png"), p)
@@ -44,8 +46,9 @@ ggsave(file.path(fig_dir, "eda-03-c-eye.png"), p)
 # c - Jenks
 res <- Ckmeans.1d.dp(df$circ_tronco_cm, k = 4)
 cuts_jenks <- sapply(1:3, function(i) max(df$circ_tronco_cm[res$cluster == i]))
-df$circ_tronco_cm_cat_jenks <- cut(df$circ_tronco_cm, c(-Inf, cuts_jenks, Inf),
-                                   labels = c("bajo", "medio", "alto", "muy alto"))
+df <- df %>%
+  mutate(circ_tronco_cm_cat_jenks = cut(circ_tronco_cm, c(-Inf, cuts_jenks, Inf),
+                                        labels = c("bajo", "medio", "alto", "muy alto")))
 
 p <- ggplot(df, aes(x = circ_tronco_cm_cat_jenks)) + geom_bar()
 ggsave(file.path(fig_dir, "eda-03-c-jenks.png"), p)
