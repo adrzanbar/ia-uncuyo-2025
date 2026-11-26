@@ -33,8 +33,8 @@ p <- ggplot(df, aes(x = circ_tronco_cm)) +
 ggsave(file.path(fig_dir, "eda-03-b-fd.png"), p)
 
 # c
-cortes <- c(62.5, 125, 187.5)
-df$circ_tronco_cm_cat <- cut(df$circ_tronco_cm, c(-Inf, cortes, Inf),
+cuts <- c(62.5, 125, 187.5)
+df$circ_tronco_cm_cat <- cut(df$circ_tronco_cm, c(-Inf, cuts, Inf),
                              labels = c("bajo", "medio", "alto", "muy alto"))
 
 p <- ggplot(df, aes(x = circ_tronco_cm_cat)) + geom_bar()
