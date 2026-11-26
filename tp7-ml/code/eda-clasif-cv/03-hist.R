@@ -33,10 +33,9 @@ p <- ggplot(df, aes(x = circ_tronco_cm)) +
 ggsave(file.path(fig_dir, "eda-03-b-fd.png"), p)
 
 # c
-cortes <- quantile(df$circ_tronco_cm, probs = c(0, 0.25, 0.5, 0.75, 1))
-df$circ_tronco_cm_cat <- cut(df$circ_tronco_cm, cortes,
-                             labels = c("bajo", "medio", "alto", "muy alto"),
-                             include.lowest = TRUE)
+cortes <- c(62.5, 125, 187.5)
+df$circ_tronco_cm_cat <- cut(df$circ_tronco_cm, c(-Inf, cortes, Inf),
+                             labels = c("bajo", "medio", "alto", "muy alto"))
 
 p <- ggplot(df, aes(x = circ_tronco_cm_cat)) + geom_bar()
 ggsave(file.path(fig_dir, "eda-03-c-cat.png"), p)

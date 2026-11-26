@@ -48,16 +48,23 @@ cuadrada** (vistas en clase) y **Freedman–Diaconis** (investigada).
 
 ## 3c) Variable categórica `circ_tronco_cm_cat`
 
-Cortes por cuartiles: **60, 110 y 158 cm**.
+Cortes elegidos por inspección del histograma: **62,5 / 125 / 187,5 cm**
+(cuatro bandas iguales sobre el rango 0–250).
 
-| Categoría | Rango (cm) |
-|-----------|------------|
-| bajo      | 0,1 – 60   |
-| medio     | 60 – 110   |
-| alto      | 110 – 158  |
-| muy alto  | 158 – 500  |
+| Categoría | Rango (cm) | Frecuencia |
+|-----------|------------|-----------:|
+| bajo      | 0,1 – 62,5 | 6.945 |
+| medio     | 62,5 – 125 | 7.972 |
+| alto      | 125 – 187,5| 7.904 |
+| muy alto  | 187,5 – 500| 2.709 |
 
-El dataframe resultante se guardó en
-`data/arbolado-mendoza-dataset-circ_tronco_cm-train.csv`.
+Guardado en `data/arbolado-mendoza-dataset-circ_tronco_cm-train.csv`.
+
+### Comparación con Jenks
+
+Jenks elige los cortes que minimizan la suma de cuadrados dentro de cada grupo
+(SSE). Da **66 / 127 / 187 cm**, con SSE 10,10 M contra 10,15 M de los cortes por
+inspección (0,4 % menos). Como los cortes son casi iguales, se mantienen los de
+inspección.
 
 ![eda-03-c-cat](figures/eda-03-c-cat.png)
