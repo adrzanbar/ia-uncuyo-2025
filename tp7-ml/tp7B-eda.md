@@ -1,7 +1,7 @@
 # tp7B - EDA (ejercicios 2 y 3)
 
 Dataset: `data/arbolado-mendoza-dataset-train.csv` (25.530 árboles).
-Código: `code/eda-clasif-cv/02-eda.R`.
+Código: `code/eda-clasif-cv/02-eda.R` (ejercicio 2) y `code/eda-clasif-cv/03-hist.R` (ejercicio 3).
 
 ## 2a) Distribución de `inclinacion_peligrosa`
 
@@ -20,10 +20,6 @@ La clase está desbalanceada: ~89 % no peligrosa (0), ~11 % peligrosa (1).
 **Sí.** La especie con mayor tasa de inclinación peligrosa es **Morera**.
 
 ![eda-02-c](figures/eda-02-c.png)
-
-# Ejercicio 3 - Histogramas y categorización
-
-Código: `code/eda-clasif-cv/03-hist.R`.
 
 ## 3a) Histograma de `circ_tronco_cm`
 
