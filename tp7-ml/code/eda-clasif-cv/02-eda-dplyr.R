@@ -10,10 +10,9 @@ dir.create(fig_dir, showWarnings = FALSE)
 # a
 tcla <- df %>%
   count(inclinacion_peligrosa) %>%
-  mutate(proportion = n / sum(n)) %>%
-  select(inclinacion_peligrosa, proportion)
+  select(inclinacion_peligrosa, n)
 
-p <- ggplot(tcla, aes(x = inclinacion_peligrosa, y = proportion)) + geom_col()
+p <- ggplot(tcla, aes(x = inclinacion_peligrosa, y = n)) + geom_col()
 ggsave(file.path(fig_dir, "eda-02-a.png"), p)
 
 # b
