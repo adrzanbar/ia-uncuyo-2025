@@ -8,9 +8,9 @@ fig_dir <- file.path("..", "..", "figures")
 dir.create(fig_dir, showWarnings = FALSE)
 
 # a
-tcla <- df %>% count(inclinacion_peligrosa)
+tcla <- df %>% count(inclinacion_peligrosa) %>% mutate(prop = n / sum(n))
 
-p <- ggplot(tcla, aes(x = inclinacion_peligrosa, y = n)) + geom_col()
+p <- ggplot(tcla, aes(x = inclinacion_peligrosa, y = prop)) + geom_col()
 ggsave(file.path(fig_dir, "eda-02-a.png"), p)
 
 # b
