@@ -3,28 +3,34 @@
 Dataset: `data/arbolado-mendoza-dataset-train.csv` (25.530 árboles).
 Código: `code/eda-clasif-cv/02-eda.R` (ejercicio 2) y `code/eda-clasif-cv/03-hist.R` (ejercicio 3).
 
-## 2a) Distribución de `inclinacion_peligrosa`
+## 2a) ¿Cual es la distribución de las clase inclinacion_peligrosa?
 
-La clase está desbalanceada: ~89 % no peligrosa (0), ~11 % peligrosa (1).
+La clase está desbalanceada: 22.649 árboles (88,7 %) pertenecen a la clase 0
+(sin inclinación peligrosa) y 2.881 (11,3 %) a la clase 1 (con inclinación
+peligrosa).
 
 ![eda-02-a](figures/eda-02-a.png)
 
-## 2b) ¿Alguna sección más peligrosa?
+## 2b) ¿Se puede considerar alguna sección más peligrosa que otra?
 
-**Sí.** La sección con mayor tasa de inclinación peligrosa es **Barrio Civico**.
+**Sí.** La sección con mayor proporción de inclinación peligrosa es **Barrio
+Civico** (15,1 % sobre 3.023 árboles).
 
 ![eda-02-b](figures/eda-02-b.png)
 
-## 2c) ¿Alguna especie más peligrosa?
+## 2c) ¿Se puede considerar alguna especie más peligrosa que otra?
 
-**Sí.** La especie con mayor tasa de inclinación peligrosa es **Morera**.
+**Sí.** La especie con mayor proporción de inclinación peligrosa es **Algarrobo**
+(33,3 %). Sin embargo, Algarrobo cuenta con solo 3 observaciones; tomando en
+cuenta las especies con n ≥ 100, la más peligrosa es **Morera** (18,6 % sobre
+10.584 árboles).
 
 ![eda-02-c](figures/eda-02-c.png)
 
 ## 3a) Histograma de `circ_tronco_cm`
 
-Se usaron tres reglas para elegir el número de bins: **Sturges** y **raíz
-cuadrada** (vistas en clase) y **Freedman–Diaconis** (investigada).
+Se usaron tres reglas para elegir el número de bins: **Sturges**, **raíz
+cuadrada** y **Freedman–Diaconis**.
 
 | Regla | Bins |
 |-------|-----:|
@@ -75,9 +81,3 @@ Cortes: **66 / 127 / 187 cm** (minimizan el SSE dentro de cada grupo).
 | muy alto  | 187 – 500  | 2.709 |
 
 ![eda-03-c-jenks](figures/eda-03-c-jenks.png)
-
-### Comparación
-
-SSE inspección: 10,15 M; SSE Jenks: 10,10 M (0,4 % menos). Ambas versiones
-quedan en `data/arbolado-mendoza-dataset-circ_tronco_cm-train.csv` como
-`circ_tronco_cm_cat` y `circ_tronco_cm_cat_jenks`.
