@@ -1,7 +1,7 @@
 # tp7B - EDA (ejercicios 2 y 3)
 
 Dataset: `data/arbolado-mendoza-dataset-train.csv` (25.530 árboles).
-Código: `code/eda-clasif-cv/02-eda.R` (ejercicio 2) y `code/eda-clasif-cv/03-hist.R` (ejercicio 3).
+Código: `code/eda-clasif-cv/02-eda.R` (ejercicio 2) y `code/eda-clasif-cv/03-histograms.R` (ejercicio 3).
 
 ## 2a) ¿Cual es la distribución de las clase inclinacion_peligrosa?
 
@@ -9,14 +9,14 @@ La clase está desbalanceada: 22.649 árboles (88,7 %) pertenecen a la clase 0
 (sin inclinación peligrosa) y 2.881 (11,3 %) a la clase 1 (con inclinación
 peligrosa).
 
-![eda-02-a](figures/eda-02-a.png)
+![02a-class](figures/02a-class.png)
 
 ## 2b) ¿Se puede considerar alguna sección más peligrosa que otra?
 
 **Sí.** La sección con mayor proporción de inclinación peligrosa es **Barrio
 Civico** (15,1 % sobre 3.023 árboles).
 
-![eda-02-b](figures/eda-02-b.png)
+![02b-section](figures/02b-section.png)
 
 ## 2c) ¿Se puede considerar alguna especie más peligrosa que otra?
 
@@ -25,7 +25,7 @@ Civico** (15,1 % sobre 3.023 árboles).
 cuenta las especies con n ≥ 100, la más peligrosa es **Morera** (18,6 % sobre
 10.584 árboles).
 
-![eda-02-c](figures/eda-02-c.png)
+![02c-species](figures/02c-species.png)
 
 ## 3a) Histograma de `circ_tronco_cm`
 
@@ -38,19 +38,19 @@ cuadrada** y **Freedman–Diaconis**.
 | Raíz cuadrada | 160 |
 | Freedman–Diaconis | 76 |
 
-![eda-03-a-sturges](figures/eda-03-a-sturges.png)
+![03a-sturges](figures/03a-sturges.png)
 
-![eda-03-a-sqrt](figures/eda-03-a-sqrt.png)
+![03a-sqrt](figures/03a-sqrt.png)
 
-![eda-03-a-fd](figures/eda-03-a-fd.png)
+![03a-fd](figures/03a-fd.png)
 
 ## 3b) Histograma separado por clase
 
-![eda-03-b-sturges](figures/eda-03-b-sturges.png)
+![03b-sturges](figures/03b-sturges.png)
 
-![eda-03-b-sqrt](figures/eda-03-b-sqrt.png)
+![03b-sqrt](figures/03b-sqrt.png)
 
-![eda-03-b-fd](figures/eda-03-b-fd.png)
+![03b-fd](figures/03b-fd.png)
 
 ## 3c) Variable categórica `circ_tronco_cm_cat`
 
@@ -67,7 +67,7 @@ Cortes: **62,5 / 125 / 187,5 cm** (cuatro bandas iguales sobre el rango 0–250)
 | alto      | 125 – 187,5| 7.904 |
 | muy alto  | 187,5 – 500| 2.709 |
 
-![eda-03-c-eye](figures/eda-03-c-eye.png)
+![03c-inspection](figures/03c-inspection.png)
 
 ### Por Jenks
 
@@ -80,4 +80,4 @@ Cortes: **66 / 127 / 187 cm** (minimizan el SSE dentro de cada grupo).
 | alto      | 127 – 187  | 7.793 |
 | muy alto  | 187 – 500  | 2.709 |
 
-![eda-03-c-jenks](figures/eda-03-c-jenks.png)
+![03c-jenks](figures/03c-jenks.png)

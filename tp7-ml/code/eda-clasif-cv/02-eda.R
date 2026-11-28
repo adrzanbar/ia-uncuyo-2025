@@ -12,7 +12,7 @@ tcla <- df %>% count(inclinacion_peligrosa) %>%
   mutate(inclinacion_peligrosa = factor(inclinacion_peligrosa), prop = n / sum(n))
 
 p <- ggplot(tcla, aes(x = inclinacion_peligrosa, y = prop)) + geom_col()
-ggsave(file.path(fig_dir, "eda-02-a.png"), p)
+ggsave(file.path(fig_dir, "02a-class.png"), p)
 
 # b
 tsec <- df %>%
@@ -22,7 +22,7 @@ tsec <- df %>%
 p <- ggplot(tsec, aes(x = nombre_seccion, y = inclinacion_peligrosa)) +
   geom_col() +
   coord_flip()
-ggsave(file.path(fig_dir, "eda-02-b.png"), p)
+ggsave(file.path(fig_dir, "02b-section.png"), p)
 
 # c
 tesp <- df %>%
@@ -32,4 +32,4 @@ tesp <- df %>%
 p <- ggplot(tesp, aes(x = especie, y = inclinacion_peligrosa)) +
   geom_col() +
   coord_flip()
-ggsave(file.path(fig_dir, "eda-02-c.png"), p)
+ggsave(file.path(fig_dir, "02c-species.png"), p)
