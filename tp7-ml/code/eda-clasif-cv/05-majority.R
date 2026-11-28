@@ -1,15 +1,5 @@
 library(dplyr)
-
-# 5a
-biggerclass_classifier <- function(df) {
-  majority <- df %>%
-    count(inclinacion_peligrosa) %>%
-    slice_max(n, n = 1, with_ties = FALSE) %>%
-    pull(inclinacion_peligrosa)
-
-  df$prediction_class <- majority
-  df
-}
+source("functions.R")
 
 # 5b
 val <- read.csv(file.path("..", "..", "data", "arbolado-mendoza-dataset-validation.csv"),

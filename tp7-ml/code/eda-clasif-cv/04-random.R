@@ -1,16 +1,5 @@
 library(dplyr)
-
-# 4a
-add_prediction_prob <- function(df) {
-  df$prediction_prob <- runif(nrow(df))
-  df
-}
-
-# 4b
-random_classifier <- function(df) {
-  df$prediction_class <- ifelse(df$prediction_prob > 0.5, 1, 0)
-  df
-}
+source("functions.R")
 
 # 4c
 val <- read.csv(file.path("..", "..", "data", "arbolado-mendoza-dataset-validation.csv"),
