@@ -29,7 +29,7 @@ fn <- val %>% filter(inclinacion_peligrosa == 1, prediction_class == 0) %>% nrow
 
 cat("TP:", tp, " TN:", tn, " FP:", fp, " FN:", fn, "\n")
 
-cm <- matrix(c(tp, fn, fp, tn), nrow = 2, byrow = TRUE,
-             dimnames = list(c("Peligrosa real", "No peligrosa real"),
-                             c("Predicho peligrosa", "Predicho no peligrosa")))
+cm <- matrix(c(tn, fp, fn, tp), nrow = 2, byrow = TRUE,
+             dimnames = list(c("Actual 0", "Actual 1"),
+                             c("Predicted 0", "Predicted 1")))
 print(cm)
