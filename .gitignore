@@ -106,3 +106,6 @@ dmypy.json
 .idea/
 .vscode/
 *.sublime-workspace
+
+# Assignment statements / PDFs kept locally only
+tp7-ml/tp7B-2025.pdf
