@@ -27,7 +27,7 @@ cuenta las especies con n ≥ 100, la más peligrosa es **Morera** (18,6 % sobre
 
 ![02c-species](figures/02c-species.png)
 
-## 3a) Histograma de `circ_tronco_cm`
+## 3a) Generar un histograma de frecuencia para la variable `circ_tronco_cm`. Probar con diferentes números de bins.
 
 Se usaron tres reglas para elegir el número de bins: **Sturges**, **raíz
 cuadrada** y **Freedman–Diaconis**.
@@ -44,7 +44,7 @@ cuadrada** y **Freedman–Diaconis**.
 
 ![03a-fd](figures/03a-fd.png)
 
-## 3b) Histograma separado por clase
+## 3b) Repetir el ejercicio (3a) separando por la clase de la variable `inclinacion_peligrosa`.
 
 ![03b-sturges](figures/03b-sturges.png)
 
@@ -52,7 +52,7 @@ cuadrada** y **Freedman–Diaconis**.
 
 ![03b-fd](figures/03b-fd.png)
 
-## 3c) Variable categórica `circ_tronco_cm_cat`
+## 3c) Crear una nueva variable categórica de nombre `circ_tronco_cm_cat` a partir `circ_tronco_cm`, en donde puedan asignarse solo 4 posibles valores [muy alto, alto, medio, bajo]. Utilizar la información del ejercicio (3a) para seleccionar los puntos de corte para cada categoría. Guardar el nuevo dataframe con el nombre `arbolado-mendoza-dataset-circ_tronco_cm-train.csv`.
 
 Se generaron dos versiones: una por inspección del histograma y otra con Jenks.
 
