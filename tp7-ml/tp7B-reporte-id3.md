@@ -35,20 +35,38 @@ Accuracy: $14/14 = 1{,}0000$.
 
 ## 2) Estrategias para datos de tipo real
 
-AIMA, §18.3.6 "Broadening the applicability of decision trees" (pp. 706–707):
+Los árboles de decisión ID3 solo manejan atributos discretos. Para datos reales
+hay que extender el algoritmo en dos casos (§18.3.6):
 
-> **Continuous and integer-valued input attributes:** Continuous or integer-valued attributes such as Height and Weight, have an infinite set of possible values. Rather than generate infinitely many branches, decision-tree learning algorithms typically find the split point that gives the highest information gain. For example, at a given node in the tree, it might be the case that testing on $\text{Weight} > 160$ gives the most information. Efficient methods exist for finding good split points: start by sorting the values of the attribute, and then consider only split points that are between two examples in sorted order that have different classifications, while keeping track of the running totals of positive and negative examples on each side of the split point. Splitting is the most expensive part of real-world decision tree learning applications.
+### Atributos de entrada continuos o enteros
 
-> **Continuous-valued output attributes:** If we are trying to predict a numerical output value, such as the price of an apartment, then we need a regression tree rather than a classification tree. A regression tree has at each leaf a linear function of some subset of numerical attributes, rather than a single value. For example, the branch for two-bedroom apartments might end with a linear function of square footage, number of bathrooms, and average income for the neighborhood. The learning algorithm must decide when to stop splitting and begin applying linear regression (see Section 18.6) over the attributes.
+Un atributo como `Height` o `Weight` tiene infinitos valores posibles, así que no
+se genera una rama por valor. En su lugar se busca el **punto de corte** que da
+la mayor ganancia de información (por ejemplo, probar `Weight > 160`). Para
+encontrarlo se ordenan los valores del atributo y se consideran únicamente los
+cortes que quedan entre dos ejemplos consecutivos de **distinta clase**; a cada
+lado del corte se llevan totales acumulados de ejemplos positivos y negativos.
+Partir es la parte más costosa del aprendizaje de árboles en aplicaciones reales.
 
-§18.6 "Regression and Classification with Linear Models" (pp. 717–720):
+### Atributos de salida continuos
 
-> Now it is time to move on from decision trees and lists to a different hypothesis space, one that has been used for hundred of years: the class of linear functions of continuous-valued inputs. We'll start with the simplest case: regression with a univariate linear function, otherwise known as "fitting a straight line." Section 18.6.2 covers the multivariate case. Sections 18.6.3 and 18.6.4 show how to turn linear functions into classifiers by applying hard and soft thresholds.
+Si se predice un valor numérico (por ejemplo, el precio de un departamento) se
+usa un **árbol de regresión** en lugar de uno de clasificación: cada hoja tiene
+una **función lineal** de un subconjunto de atributos numéricos, no una sola
+clase. El algoritmo debe decidir cuándo dejar de partir y empezar a aplicar
+regresión lineal (§18.6).
 
-> **18.6.1 Univariate linear regression.** A univariate linear function (a straight line) with input $x$ and output $y$ has the form $y = w_1 x + w_0$, where $w_0$ and $w_1$ are real-valued coefficients to be learned. [...] The task of finding the $h_{\mathbf{w}}$ that best fits these data is called linear regression. To fit a line to the data, all we have to do is find the values of the weights $[w_0, w_1]$ that minimize the empirical loss. It is traditional (going back to Gauss) to use the squared loss function, $L_2$, summed over all the training examples:
->
-> $$\text{Loss}(h_{\mathbf{w}}) = \sum_j L_2\bigl(y_j, h_{\mathbf{w}}(x_j)\bigr) = \sum_j \bigl(y_j - h_{\mathbf{w}}(x_j)\bigr)^2 = \sum_j \bigl(y_j - (w_1 x_j + w_0)\bigr)^2.$$
+La regresión lineal (§18.6) parte del caso **univariado**: una función
+$h(x) = w_1 x + w_0$, con coeficientes reales $w_0, w_1$ que se aprenden
+minimizando el error cuadrático sobre los $N$ ejemplos de entrenamiento:
 
-> **18.6.2 Multivariate linear regression.** We can easily extend to multivariate linear regression problems, in which each example $x_j$ is an $n$-element vector. Our hypothesis space is the set of functions of the form
->
-> $$h_{\mathbf{w}}(x_j) = w_0 + w_1 x_{j,1} + \cdots + w_n x_{j,n} = w_0 + \sum_i w_i x_{j,i}.$$
+$$
+\text{Loss}(h) = \sum_j \bigl(y_j - (w_1 x_j + w_0)\bigr)^2.
+$$
+
+En el caso **multivariado**, cada ejemplo $x_j$ es un vector de $n$ atributos y
+la hipótesis es
+
+$$
+h(x_j) = w_0 + w_1 x_{j,1} + \cdots + w_n x_{j,n} = w_0 + \sum_i w_i x_{j,i}.
+$$
