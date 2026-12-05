@@ -21,7 +21,4 @@ class RandomAgent(BaseAgent):
         if not perception or perception.get("is_finished", True):
             return False
 
-        if perception.get("is_dirty", False):
-            return self.suck()
-
-        return random.choice([self.up, self.down, self.left, self.right])()
+        return random.choice([self.up, self.down, self.left, self.right, self.suck])()

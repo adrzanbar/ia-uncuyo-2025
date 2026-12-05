@@ -2,9 +2,12 @@
 
 ## Experimento
 
-Consiste en contar la cantidad de grillas limpiadas por dos tipos de agentes del mundo de la aspiradora en distintas instancias con todas las combinaciones de grillas cuadradas de tamaño 2, 4, 8, 16, 32, 64 y 128 y tasas de suciedad de 0.1, 0.2, 0.4 y 0.8. Se hicieron 10 ejecuciones con las mismas 10 semillas para cada entorno.
+Consiste en contar la cantidad de grillas limpiadas por tres tipos de agentes del mundo de la aspiradora en distintas instancias con todas las combinaciones de grillas cuadradas de tamaño 2, 4, 8, 16, 32, 64 y 128 y tasas de suciedad de 0.1, 0.2, 0.4 y 0.8. Se hicieron 10 ejecuciones con las mismas 10 semillas para cada entorno.
 
 ## Agentes
+
+### Agente totalmente aleatorio
+En cada paso de tiempo elige una acción al azar entre las cinco posibles (arriba, abajo, izquierda, derecha y succionar), sin usar la percepción.
 
 ### Agente reflexivo simple
 Realiza acciones dependiendo de la percepción actual del entorno
