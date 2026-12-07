@@ -253,6 +253,26 @@ def depth_limited_search(problem, limit=50):
     # Body of depth_limited_search:
     return recursive_dls(Node(problem.initial), problem, limit)
 
+def depth_limited_graph_search(problem, limit=50):
+    def recursive_dls(node, problem, limit, explored):
+        if problem.goal_test(node.state):
+            return node
+        elif limit == 0:
+            return "cutoff"
+        else:
+            cutoff_occurred = False
+            for child in node.expand(problem):
+                if explored.get(child.state, float("inf")) > child.depth:
+                    explored[child.state] = child.depth
+                    result = recursive_dls(child, problem, limit - 1, explored)
+                    if result == "cutoff":
+                        cutoff_occurred = True
+                    elif result is not None:
+                        return result
+            return "cutoff" if cutoff_occurred else None
+
+    return recursive_dls(Node(problem.initial), problem, limit, {problem.initial: 0})
+
 
 # ______________________________________________________________________________
 # Informed (Heuristic) Search
