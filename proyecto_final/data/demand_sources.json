@@ -1,0 +1,26 @@
+{
+  "retrieved_at_utc": "2026-12-09T23:28:13.692922+00:00",
+  "radios": {
+    "source": "INDEC GeoNode, layer geonode:radios_censales2 (WFS)",
+    "url": "https://geonode.indec.gob.ar/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=geonode%3Aradios_censales2&outputFormat=application%2Fjson&srsName=EPSG%3A4326&CQL_FILTER=jur%3D%27Mendoza%27+AND+dpto%3D%27Capital%27",
+    "department": "Mendoza, Capital (cod 50007)",
+    "n_radios": 210
+  },
+  "population": {
+    "source": "INDEC, Censo 2022 base redistributed by datos.gob.ar (50-mendoza-2022.zip), variable PERSONA_P02",
+    "url": "https://infra.datos.gob.ar/catalog/indec/dataset/48/distribution/48.13/download/50-mendoza-2022.zip",
+    "n_radios": 209,
+    "total": 123715,
+    "radio_codes_without_population": [
+      "500071611"
+    ],
+    "population_codes_without_radio": []
+  },
+  "borbollon_series": {
+    "source": "Municipalidad de la Ciudad de Mendoza, Portal de Datos Abiertos, dataset Residuos, resource 'Total Residuos 2025' (monthly tonnes)",
+    "url": "https://datos.ciudaddemendoza.gob.ar/dataset/84e148ba-74b2-4699-8fea-aa609366503d/resource/fddef513-0e7c-4344-bd8e-473a28cd61e3/download/total-residuos-2025.csv",
+    "n_months": 71,
+    "from": "2019-07",
+    "to": "2025-05"
+  }
+}
