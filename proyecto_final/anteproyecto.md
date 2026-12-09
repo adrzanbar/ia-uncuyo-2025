@@ -1,135 +1,117 @@
-# Algoritmos genéticos para el ruteo vehicular verde de última milla con flota heterogénea y múltiples terminales de despacho (caso YPF Argentina)
+# Algoritmos genéticos multiobjetivo para el ruteo de la recolección de residuos sólidos urbanos con múltiples viajes y emisiones de CO₂
 
-**Código del proyecto:** GVRPYPF
+**Código del proyecto:** GACARP (*Genetic Algorithms for the Capacitated Arc Routing Problem*)
 **Integrantes:** Adrián Zangla
+**Fecha:** 15/11/2026
 
 ## Descripción
 
 ### El problema
 
-Partiendo del **problema de ruteo vehicular (VRP)**, que diseña las rutas de una flota que atiende a un conjunto de clientes desde uno o más depósitos minimizando el costo de distribución, se consideran tres extensiones estándar:
+En el ruteo vehicular tradicional, el servicio se realiza en ubicaciones puntuales (nodos de un grafo). En cambio, el **ruteo por arcos** modela problemas donde la demanda reside sobre las **calles** (arcos): una ruta debe recorrer un conjunto de tramos obligatorios atendiendo cada uno exactamente una vez. Esta formulación, conocida en la literatura como *Capacitated Arc Routing Problem* (CARP), es la que corresponde a servicios urbanos como la recolección de residuos, el barrido o el mantenimiento vial, y es la que requiere la Ciudad de Mendoza.
 
-1. **Verde (Green):** incorpora el **consumo de combustible y las emisiones de CO₂** como objetivo adicional.
-2. **Multi-depósito (MD):** existen varios depósitos y la asignación de cada cliente a un depósito es una decisión acoplada con el ruteo.
-3. **Flota heterogénea (HF):** se emplean vehículos de distinto tipo y capacidad según la ruta.
+La recolección domiciliaria en la Capital se realiza puerta a puerta: el camión compactador recorre cada cuadra deteniéndose frente a los domicilios, de modo que la unidad mínima de servicio es el **tramo de calle** y no un punto aislado. Sobre esta estructura aparecen tres características operativas que el modelo debe contemplar:
 
-El modelo resultante —**HF-MD-G-VRP**— opera en **un escalón de ruteo**: los **terminales de despacho** son los depósitos y una flota heterogénea reparte desde cada terminal hacia las estaciones de servicio. El abastecimiento **refinería→terminal** se realiza mayormente por **poliductos** y se modela como una **restricción de suministro/flujo** por terminal, no como un ruteo de vehículos; por eso no hay transferencias entre terminales ni sincronización entre escalones. Es **bi-objetivo**: minimizar simultáneamente el **VKT** (kilómetros recorridos) y las **emisiones de CO₂**, objetivos en conflicto. Sobre un grafo con terminales $T$, estaciones $S$, tipos de vehículo $K$ y arcos $A$:
+1. **Carga creciente.** A diferencia de un reparto comercial, el vehículo parte vacío desde el depósito y acumula peso a medida que atiende cuadras.
+2. **Múltiples viajes por capacidad.** La demanda total (188,5 t/día) supera la capacidad de un compactador (7 t). Por tanto, la recolección obliga a **al menos 27 viajes** (ida y vuelta al depósito) en total —el mínimo por capacidad; descargas anticipadas para reducir emisiones pueden sumar viajes adicionales—. La decisión crítica del problema es **cómo particionar las 4.409 cuadras en esos viajes** y en qué orden servirlas dentro de cada viaje.
+3. **Emisiones contaminantes.** Además de la distancia recorrida, interesa reducir las emisiones de dióxido de carbono (CO₂). Dado que el consumo de combustible aumenta con el peso transportado, el nivel de emisiones en cada tramo depende directamente de la carga acumulada y, por lo tanto, de la estrategia de corte de los viajes.
 
-$$\min \sum_{k}\sum_{(i,j)\in A} d_{ij}\,x_{ijk} \qquad \min \sum_{k}\sum_{(i,j)\in A} e_k\,d_{ij}\,x_{ijk}$$
+El problema resultante es un **CARP multi-viaje y bi-objetivo** (Green CARP multi-trip), orientado a minimizar simultáneamente la distancia total recorrida y las emisiones totales de CO₂. En la literatura corresponde al **CARP multi-viaje** (Ulusoy, 1985; Prins, 2004), extendido con un objetivo de emisiones según el modelo de Bektaş y Laporte (2011).
 
-sujeto a visita única de cada estación, capacidad $Q_k$ por vehículo, salida y regreso al mismo terminal, suministro $S_t$ por terminal y consistencia entre asignación y rutas. Al ser NP-difícil, multiobjetivo y de gran escala, se aborda con **algoritmos genéticos**.
+### Objetivos del trabajo
 
-### Caso de estudio: cadena de abastecimiento de YPF
+* Formular matemáticamente el CARP multi-viaje bi-objetivo, incorporando restricciones de capacidad y balance de carga.
+* Construir una instancia real y reproducible de la Ciudad de Mendoza a partir de datos públicos, integrando la red vial de *OpenStreetMap* (OSM) y registros censales y municipales.
+* Implementar la representación genética, el decodificador multi-viaje y el modelo de estimación de emisiones.
+* Comparar el desempeño de cinco algoritmos evolutivos multiobjetivo bajo un protocolo experimental uniforme y reproducible.
 
-- **Refinerías (suministro):** La Plata, Luján de Cuyo y Plaza Huincul, más la refinería de Refinor (Banda del Río Salí, Tucumán), incorporada al grupo en 2025. Son orígenes de suministro, no depósitos de reparto.
-- **Terminales de despacho (depósitos):** ~16–20 plantas de distribución, muchas con puerto, que constituyen el conjunto de depósitos del ruteo.
-- **Clientes:** ~1.400–1.500 estaciones de servicio de la bandera YPF (el número exacto se reconcilia con el padrón oficial).
-- **Flota heterogénea:** dos clases de camión cisterna para la última milla —rígido (~20.000 L) y semirremolque (~37.000 L)— con distinta capacidad y consumo.
-- **Emisiones:** se estiman con el modelo **COPERT**, macroscópico, en función de velocidad promedio, categoría de vehículo y norma Euro.
+### Enfoque
 
-### Datos a obtener
+**Optimización bi-objetivo y frente de Pareto.** A diferencia de un algoritmo genético clásico, que optimiza una única función de aptitud (*fitness*) escalar para hallar una solución óptima, aquí los dos objetivos compiten entre sí: descargar el camión antes de llenarlo reduce el peso transportado —y por ende las emisiones de CO₂—, pero incrementa los kilómetros recorridos en **viajes de descarga** (retorno al depósito para vaciar). En consecuencia, no existe una única ruta óptima, sino un conjunto de soluciones de compromiso denominadas **no dominadas** (ninguna puede mejorar un objetivo sin empeorar el otro). El objetivo de la búsqueda es aproximar ese conjunto, conocido como **frente de Pareto**.
 
-La adquisición y limpieza de datos es parte del proyecto. Las fuentes previstas son públicas:
+**Representación y decodificador *split*.** Cada individuo se codifica como una **permutación pura de todas las cuadras obligatorias** (un recorrido gigante sin divisiones entre viajes), sin genes adicionales. Para evaluar a un individuo, se emplea un decodificador *split* clásico (Ulusoy, 1985; Prins, 2004) que resuelve el **camino más corto sobre un grafo auxiliar (DAG) de viajes factibles (carga ≤ Q)** minimizando la función de costo elegida. El *split* cobra el retorno al depósito en cada corte y calcula las dos métricas de la solución. Se utilizan **dos variantes del *split*** como criterios de corte alternativos: **CO₂-split** (minimiza el CO₂ total del viaje, produciendo descargas anticipadas naturales cuando el costo marginal del CO₂ por carga extra supera el costo del retorno al depósito) y **VKT-split** (minimiza únicamente la distancia total recorrida). El protocolo experimental usa **CO₂-split como decodificador principal** (la evolución optimiza directamente el compromiso VKT/CO₂) y **VKT-split como línea de base de contraste** (se ejecuta a posteriori sobre las permutaciones finales para medir el impacto del criterio de corte en el frente de Pareto). Para cada permutación, el decodificador principal (CO₂-split) produce una solución con su vector objetivo (VKT, CO₂); el frente de Pareto se construye con las soluciones no dominadas de la población. Para las cuadras bidireccionales, el decodificador elige la orientación óptima de recorrido al evaluar cada tramo.
 
-| Dato | Fuente |
-|---|---|
-| Volumen mensual por estación y producto | *Precios y volúmenes EESS – Res. 1104/04*, Secretaría de Energía |
-| Coordenadas y bandera de cada estación | *Precios en Surtidor – Res. 314/2016* (latitud/longitud, geojson) |
-| Terminales de despacho georreferenciadas | *Terminales de despacho – Res. 1102/04* (SHP/CSV) |
-| Distancias y tiempos por ruta | OSRM sobre la red vial de OpenStreetMap |
-| Factores de emisión | COPERT (guía EMEP/EEA) |
+**Modelo de emisiones.** El consumo de combustible se modela con un **FCR (Fuel Consumption Rate) lineal en la carga y por regímenes** (Xiao et al., 2012): se define un par L/km vacío/lleno para recolección (stop-and-go a ~6 km/h) y otro par para circulación/traslados en vacío (velocidad de crucero ~35 km/h). La función es **lineal en la carga** y **a trozos constante en la velocidad** (dos regímenes), lo que acopla ambos objetivos: descargar antes reduce la fracción de carga —y por tanto el L/km— pero agrega kilómetros de retorno al depósito. Los cuatro parámetros (vacío/lleno × 2 regímenes) se calibran contra valores COPERT (EMISIA/EEA) y NTM para camión 18 t.
 
-Volúmenes y coordenadas provienen de datasets distintos y deben **cruzarse** por operador, dirección y localidad. Si el cruce resulta insuficiente, se prevé una **instancia sintética calibrada** con los totales reales, declarada como supuesto.
+**Algoritmos multiobjetivo y búsqueda local.** Sobre la representación de permutación pura se comparan cinco algoritmos en `pymoo` (NSGA-II, SPEA2, MOEA/D, SMS-EMOA, AGEMOEA2), uno por paradigma de selección multiobjetivo, usando los operadores de permutación nativos de `pymoo` (OX, inversión). A los cinco se les acopla una misma capa de **búsqueda local** (*2-opt*, *or-opt*) con criterio de aceptación por **dominancia de Pareto estricta** (mejora al menos un objetivo sin empeorar el otro), sin pesos, normalización ni escalarización. Se realizará un **estudio de ablación** (con/sin búsqueda local). Dado $n=4.409$, se usará vecindad acotada (movimientos intra-viaje, listas de candidatos) y presupuesto fijo de evaluaciones para sostener el costo computacional en 30 semillas × 5 algoritmos × ablación.
 
-### Algoritmos genéticos
+La formulación matemática completa y el proceso detallado de construcción de la instancia se documentarán durante el desarrollo del proyecto.
 
-Se comparan tres algoritmos de la familia genética, con distinto grado de hibridación:
+### Alcance y limitaciones
 
-- **HGS (Hybrid Genetic Search)**, vía **pyvrp**: genético con *giant tour* + Split (decodificación factible por capacidad), operadores OX/SWAP\*/SREX y **educación por búsqueda local** (2-opt, Or-opt), lo que le permite escalar a miles de clientes.
-- **NSGA-II** (Deb et al., 2002), vía **pymoo**: genético multiobjetivo de referencia, sin búsqueda local, para medir el aporte de la hibridación.
-- **GA base**: permutación con operadores clásicos y decodificación por Split, como línea de base mínima.
+**Alcance:** el trabajo constituye una prueba de concepto **medible** sobre la red vial de la Ciudad de Mendoza (tomada como departamento único del área metropolitana), con demanda determinista, un único día de servicio y **sin restricciones de tiempo** (no hay jornada máxima, no hay turnos). Las extensiones con múltiples depósitos o flota heterogénea quedan fuera de alcance por no resultar necesarias para el caso de estudio.
 
-El carácter bi-objetivo se resuelve con **ε-constraint**: se minimiza el VKT sujeto a que las emisiones no superen un umbral ε, barriendo ε para construir el frente de Pareto.
+**Limitaciones:** ubicación del predio de pernocte estimada; el depósito y la planta de disposición (El Borbollón) se simplifican en un único nodo depósito en el modelo; capacidad $Q=7.000$ kg asumida (Iveco Eurocargo+Scorza 15 m³, ~470 kg/m³ compactado, sin ficha oficial); demanda por cuadra inferida (sin pesaje directo); factores de emisión FCR (Xiao et al., 2012) calibrados contra COPERT (EMISIA/EEA) y NTM para 18 t, sin medición local; matriz de distancias no dirigida (deadheading puede violar mano única, se cuantificará el error).
 
-Se implementa además un **wrapper de búsqueda de hiperparámetros**: barre tamaño de población, tasas de cruce y mutación, presión selectiva, intensidad de búsqueda local e iteraciones, sobre múltiples semillas, y selecciona la configuración de mayor hipervolumen por instancia. Así la comparación entre algoritmos no depende de parámetros elegidos arbitrariamente.
+### Forma de evaluación
 
-**Objetivos:**
+* **Calidad del frente:** HV e IGD frente a referencia (unión no dominada de todos los frentes).
+* **Calidad por objetivo y cota inferior:** mejor VKT y CO₂ vs. cota inferior (longitud obligatoria + retornos mínimos).
+* **Eficiencia:** tiempo, evaluaciones, curva HV vs. evaluaciones, evaluaciones al 95 % HV final, tiempo de pared.
+* **Visual y estadístico:** frente Pareto km vs. CO₂, mapas, boxplots HV (30 semillas).
 
-- Formular el problema HF-MD-G-VRP de última milla de YPF como un problema bi-objetivo (VKT, CO₂).
-- Construir la instancia nacional a partir de datos públicos y, si hace falta, de una instancia sintética calibrada.
-- Implementar el modelo del problema (decodificación factible + cálculo de emisiones).
-- Implementar y comparar HGS, NSGA-II y un GA base.
-- Construir el wrapper de tuning y ajustar los hiperparámetros de cada algoritmo.
-
-**Alcance:** prueba de concepto **medible** sobre la cadena nacional de YPF. Ruteo **de un escalón** terminal→estación, modelo determinista, flota heterogénea de dos clases, ~16–20 terminales y ~1.500 estaciones; el abastecimiento refinería→terminal se trata como flujo. **No** se incluyen ruteo de dos escalones con sincronización, incertidumbre, tráfico dinámico, ventanas de tiempo complejas ni modelos microscópicos de emisiones.
-
-**Limitaciones:** la conversión de volumen mensual a demanda por ventana de reposición es un supuesto; la composición y el consumo de la flota son supuestos; el suministro por terminal se modela de forma agregada; la cobertura de los datasets oficiales puede verse afectada por cambios regulatorios recientes; el modelo de emisiones es aproximado. Se asume que cada estación se abastece desde un único terminal, sin transferencias entre terminales.
-
-**Forma de evaluación (métricas):**
-
-- **Calidad multiobjetivo:** hipervolumen (HV) e IGD respecto de un frente de referencia; número de soluciones no dominadas.
-- **Objetivos:** mejor VKT y mejor CO₂ alcanzados.
-- **Eficiencia:** tiempo de ejecución y número de evaluaciones.
-- **Estadística:** prueba de Mann-Whitney pareada por semilla sobre el HV.
-- **Tuning:** mejora de HV atribuible al wrapper, por algoritmo.
-- **Visualización:** frente de Pareto (VKT vs CO₂), mapa de rutas y boxplot de HV.
-
-**Resultados esperados:** HGS debería producir frentes de Pareto de mayor calidad que NSGA-II y el GA base, y el wrapper mejorar el HV de los tres. El aporte es una evaluación reproducible del efecto de la hibridación genética y del ajuste de hiperparámetros sobre un problema verde a escala nacional.
+**Resultados esperados:** frentes de Pareto con compromiso cuantificable VKT vs. CO₂, comparación reproducible de 5 algoritmos sobre 4.409 cuadras.
 
 ## Justificación
 
-El problema es NP-difícil, multiobjetivo y de gran escala: los métodos exactos son inviables y los genéticos sin búsqueda local no escalan. Combinada con búsqueda local (HGS), la familia genética alcanza el estado del arte para VRP a gran escala, y su disponibilidad en bibliotecas maduras (**pyvrp**, **pymoo**) permite concentrar el esfuerzo en la formulación y el ajuste de parámetros. Los datos públicos y el wrapper de tuning otorgan reproducibilidad y evitan conclusiones dependientes de parámetros arbitrarios.
+El problema combina dos fuentes NP-difícil (ruteo por arcos + partición en viajes) en escenario bi-objetivo. La formulación exacta es intratable; heurísticas clásicas no exploran el compromiso km/CO₂. `pymoo` permite comparar rigurosamente sin reimplementar mecanismos base, concentrando el aporte en formulación, *split* orientado a emisiones e instancia real reproducible.
 
 ## Listado de actividades a realizar
 
-1. **Revisión bibliográfica y selección de algoritmos genéticos (HGS, NSGA-II, GA base) y definición de métricas.** [5 días]
-2. **Adquisición y limpieza de datos públicos: volúmenes (Res. 1104/04), estaciones georreferenciadas (Res. 314/2016), terminales (Res. 1102/04), filtrado de bandera YPF y cruce volumen↔coordenadas.** [6 días]
-3. **Construcción de la instancia: distancias por ruta (OSRM), demanda por estación y ventana de reposición, flota y suministro por terminal; fallback sintético calibrado si el cruce no alcanza.** [5 días]
-4. **Implementación del modelo de emisiones COPERT y tests.** [4 días]
-5. **Implementación del modelo bi-objetivo (decodificación factible + VKT + CO₂).** [5 días]
-6. **Implementación de HGS (pyvrp) con ε-constraint.** [4 días]
-7. **Implementación de NSGA-II (pymoo) y del GA base de referencia.** [4 días]
-8. **Desarrollo del wrapper de búsqueda de hiperparámetros (multi-semilla, selección por HV).** [4 días]
-9. **Protocolo experimental: 30 semillas, HV/IGD, Mann-Whitney, figuras.** [5 días]
-10. **Redacción del informe final y reproducibilidad (`run_all.py`).** [6 días]
+1. **Revisión bibliográfica:** CARP, CARP multi-viaje, emisiones COPERT/NTM, algoritmos multiobjetivo. [4d]
+2. **Formulación modelo bi-objetivo:** conjuntos, variables, objetivos, restricciones capacidad y balance de carga. [3d]
+3. **Construcción red vial:** OSM, filtrado, contracción grado 2. [5d]
+4. **Estimación demanda:** radios Censo 2022, metros de calle, calibración El Borbollón. [3d]
+5. **Generación de la instancia:** matrices de distancia y tiempo, georreferenciación del depósito, validación de consistencia y cuantificación del error por no direccionalidad en tramos en vacío. [3d]
+6. **Modelo emisiones:** FCR lineal 2 regímenes (Xiao et al., 2012), calibración COPERT/NTM, tests monotonía. [3d]
+7. **Codificación y *split*:** permutación pura, orientación, *split* CO₂/VKT con capacidad $Q$. [6d]
+8. **Búsqueda local:** *2-opt*, *or-opt* con dominancia de Pareto estricta. [4d]
+9. **Experimentación:** 5 algoritmos, 30 semillas, HV/IGD, pruebas estadísticas, figuras. [5d]
+10. **Cierre:** informe final, `run_all.py` semillas fijas. [4d]
 
-## Cronograma estimado de actividades (Gantt)
+## Cronograma estimado (Gantt)
 
-> Proyecto sin plazo fijo; se expresan duraciones y dependencias relativas.
+> Actividades 2 y 6 en paralelo con 3 y 4. 32 días (15/11–17/12/2026).
 
 ```mermaid
 gantt
-    title Cronograma GVRPYPF (relativo)
+    title Cronograma GACARP (15/11–17/12/2026)
     dateFormat  YYYY-MM-DD
     axisFormat  %d/%m
     section Preparación
-    A1 Bibliografía y algoritmos      :a1, 2026-12-04, 5d
-    A2 Datos públicos y cruce         :a2, after a1, 6d
+    A1 Bibliografía                              :a1, 2026-11-15, 4d
+    A2 Formulación modelo                        :a2, after a1, 3d
+    section Instancia
+    A3 Red OSM y contracción                     :a3, after a1, 5d
+    A4 Demanda censal y calibración              :a4, after a3, 3d
+    A5 Matrices y validación                     :a5, after a4, 3d
     section Modelo
-    A3 Instancia y demanda            :a3, after a2, 5d
-    A4 Emisiones COPERT               :a4, after a3, 4d
-    A5 Modelo bi-objetivo             :a5, after a4, 5d
-    section Algoritmos
-    A6 HGS + ε-constraint             :a6, after a5, 4d
-    A7 NSGA-II + GA base              :a7, after a5, 4d
-    A8 Wrapper de tuning              :a8, after a6, 4d
+    A6 Modelo emisiones (COPERT/NTM)             :a6, after a2, 3d
+    A7 Codificación y split                      :a7, after a5 a6, 6d
+    A8 Búsqueda local                            :a8, after a7, 4d
     section Experimentación
-    A9 Protocolo y métricas           :a9, after a8, 5d
+    A9 Barrido algoritmos y métricas             :a9, after a8, 5d
     section Cierre
-    A10 Informe y reproducibilidad    :a10, after a9, 6d
+    A10 Informe y reproducibilidad               :a10, after a9, 4d
 ```
 
 ## Bibliografía
 
-- Asghari, M., Mirzapour Al-e-hashem, S. M. J. *Green vehicle routing problem: A state-of-the-art review.* Computers & Industrial Engineering, 2020. https://doi.org/10.1016/j.cie.2020.106912
-- Kahalimoghadam, M., Thompson, R. G., Rajabifard, A. *Self-adaptive metaheuristic-based emissions reduction in a collaborative vehicle routing problem.* Sustainable Cities and Society, 110 (2024) 105577. https://doi.org/10.1016/j.scs.2024.105577
-- Vidal, T. *Hybrid genetic search for the CVRP: Open-source implementation and SWAP\* neighborhood.* Computers & Operations Research, 140 (2022) 105643. https://doi.org/10.1016/j.cor.2021.105643
-- Deb, K., Pratap, A., Agarwal, S., Meyarivan, T. *A fast and elitist multiobjective genetic algorithm: NSGA-II.* IEEE Transactions on Evolutionary Computation, 6(2), 2002. https://doi.org/10.1109/4235.996017
-- Haimes, Y. Y., Lasdon, L. S., Wismer, D. A. *On a bicriterion formulation of the problems of integrated system identification and system optimization.* IEEE Transactions on Systems, Man, and Cybernetics, 1971. https://doi.org/10.1109/TSMC.1971.4308298
-- Blank, J., Deb, K. *pymoo: Multi-objective optimization in Python.* IEEE Access, 8, 2020. https://doi.org/10.1109/ACCESS.2020.2990567
-- European Environment Agency. *EMEP/EEA air pollutant emission inventory guidebook (COPERT).* https://www.eea.europa.eu/publications/emep-eea-guidebook
-- pyvrp: open-source implementation of HGS for VRP. https://pyvrp.org
-- Secretaría de Energía. *Precios y volúmenes EESS – Resolución 1104/04.* https://datos.gob.ar/dataset/precios-eess-resolucion-1104-04
-- Secretaría de Energía. *Precios en Surtidor – Resolución 314/2016 (estaciones georreferenciadas).* https://datos.gob.ar/dataset/precios-en-surtidor
-- Secretaría de Energía. *Terminales de despacho de combustibles líquidos – Resolución 1102/04.* https://datos.gob.ar/dataset/comercializacion-hidrocarburos-combustibles-liquidos-terminales-de-despacho
-- Secretaría de Energía. *Padrón según Resolución 1104/2004.* https://datos.gob.ar/dataset/padron-1104
+* Toth, P., Vigo, D. *Vehicle Routing: Problems, Methods, and Applications*, 2.ª ed. SIAM, 2014. [https://doi.org/10.1137/1.9781611973594](https://doi.org/10.1137/1.9781611973594)
+* Lacomme, P., Prins, C., Ramdane-Chérif, W. *Competitive memetic algorithms for arc routing problems.* Annals of Operations Research, 131, 2004. [https://doi.org/10.1023/B:ANOR.0000039518.35968.ec](https://doi.org/10.1023/B:ANOR.0000039518.35968.ec)
+* Ulusoy, G. *The fleet size and mix problem for capacitated arc routing.* European Journal of Operational Research, 22(3), 1985. [https://doi.org/10.1016/0377-2217(85)90252-8](https://doi.org/10.1016/0377-2217(85)90252-8)
+* Prins, C. *A simple and effective evolutionary algorithm for the vehicle routing problem.* Computers & Operations Research, 31(12), 2004. [https://doi.org/10.1016/S0305-0548(03)00158-8](https://doi.org/10.1016/S0305-0548(03)00158-8)
+* Bektaş, T., Laporte, G. *The pollution-routing problem.* Transportation Research Part B, 45(8), 2011. [https://doi.org/10.1016/j.trb.2011.02.004](https://doi.org/10.1016/j.trb.2011.02.004)
+* Demir, E., Bektaş, T., Laporte, G. *The bi-objective pollution-routing problem.* European Journal of Operational Research, 232(3), 2014. [https://doi.org/10.1016/j.ejor.2013.08.002](https://doi.org/10.1016/j.ejor.2013.08.002)
+* Xiao, Y., Zhao, Q., Kaku, I., Xu, Y. *Development of a fuel consumption optimization model for the capacitated vehicle routing problem.* Computers & Operations Research, 39(7), 1419–1431, 2012. [https://doi.org/10.1016/j.cor.2011.08.008](https://doi.org/10.1016/j.cor.2011.08.008)
+* EMEP/EEA. *Air Pollutant Emission Inventory Guidebook 2023 — Chapter 1.A.3.b Road Transport.* European Environment Agency (EMISIA), 2023. [https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023)
+* NTM. *Road Cargo Transport — 5.5 Fuel Consumption.* Network for Transport Measures, 2020. [https://www.transportmeasures.org/en/wiki/manuals/road/fuel-consumption/](https://www.transportmeasures.org/en/wiki/manuals/road/fuel-consumption/)
+* Deb, K., Pratap, A., Agarwal, S., Meyarivan, T. *A fast and elitist multiobjective genetic algorithm: NSGA-II.* IEEE Transactions on Evolutionary Computation, 6(2), 2002. [https://doi.org/10.1109/4235.996017](https://doi.org/10.1109/4235.996017)
+* Zitzler, E., Laumanns, M., Thiele, L. *SPEA2: Improving the strength Pareto evolutionary algorithm.* TIK-Report 103, ETH Zürich, 2001. [https://doi.org/10.3929/ethz-a-004284029](https://doi.org/10.3929/ethz-a-004284029)
+* Zhang, Q., Li, H. *MOEA/D: A multiobjective evolutionary algorithm based on decomposition.* IEEE Transactions on Evolutionary Computation, 11(6), 2007. [https://doi.org/10.1109/TEVC.2007.892759](https://doi.org/10.1109/TEVC.2007.892759)
+* Beume, N., Naujoks, B., Emmerich, M. *SMS-EMOA: Multiobjective selection based on dominated hypervolume.* European Journal of Operational Research, 181(3), 2007. [https://doi.org/10.1016/j.ejor.2006.08.008](https://doi.org/10.1016/j.ejor.2006.08.008)
+* Panichella, A. *An improved Pareto front modeling algorithm for large-scale many-objective optimization (AGE-MOEA-II).* GECCO 2022. [https://doi.org/10.1145/3512290.3528732](https://doi.org/10.1145/3512290.3528732)
+* Blank, J., Deb, K. *pymoo: Multi-objective optimization in Python.* IEEE Access, 8, 2020. [https://doi.org/10.1109/ACCESS.2020.2990567](https://doi.org/10.1109/ACCESS.2020.2990567)
+* Instituto Nacional de Estadística y Censos. *Censo Nacional de Población, Hogares y Viviendas 2022 — resultados definitivos.* [https://censo.gob.ar/](https://censo.gob.ar/)
+* OpenStreetMap contributors. *Datos de la red vial, Open Database License.* [https://www.openstreetmap.org/](https://www.openstreetmap.org/)
+* Municipalidad de la Ciudad de Mendoza. *Datos abiertos: residuos procesados en El Borbollón.* [https://datos.ciudaddemendoza.gob.ar/](https://datos.ciudaddemendoza.gob.ar/)
