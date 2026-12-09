@@ -1,0 +1,32 @@
+{
+  "source": "OpenStreetMap contributors, Open Database License (https://www.openstreetmap.org/)",
+  "retrieved_via": "OSMnx graph_from_place",
+  "osmnx_version": "2.2.0",
+  "downloaded_at_utc": "2026-12-09T16:04:22.168542+00:00",
+  "place_name": "Mendoza, Capital, Mendoza, Argentina",
+  "network_type": "drive",
+  "simplify": true,
+  "highway_filter": [
+    "residential",
+    "tertiary",
+    "secondary",
+    "primary",
+    "unclassified",
+    "service",
+    "living_street",
+    "tertiary_link",
+    "secondary_link",
+    "primary_link"
+  ],
+  "raw_nodes": 2798,
+  "raw_edges": 6670,
+  "nodes": 2776,
+  "edges": 6592,
+  "total_length_km": 684.2,
+  "bounds": {
+    "west": -68.988479,
+    "east": -68.815887,
+    "south": -32.905804,
+    "north": -32.861247
+  }
+}

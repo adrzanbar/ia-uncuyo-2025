@@ -1,0 +1,15 @@
+{
+  "n_streets_filtered": 4296,
+  "streets_total_length_km": 440.378,
+  "n_tasks": 4233,
+  "n_decision_nodes": 2713,
+  "tasks_total_length_km": 440.376,
+  "length_difference_m": 2.2,
+  "dir_counts": {
+    "1": 1972,
+    "2": 2261
+  },
+  "avg_task_length_m": 104.0,
+  "weakly_connected_contracted": true,
+  "isolated_nodes_contracted": 0
+}
