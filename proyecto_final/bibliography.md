@@ -32,6 +32,26 @@
 - Referente directo para la hibridación de MOEAs con operadores locales en CARP.
 - DOI: https://doi.org/10.1016/j.cor.2005.02.017
 
+**Prins, Lacomme & Prodhon (2014)** — "Order-first split-second methods for vehicle routing problems: A review"
+- Revisión del marco *order-first, split-second*: el *split* es óptimo sujeto al orden del recorrido gigante, y existen variantes bicriteria que ajustan el propio procedimiento de corte a dos objetivos.
+- Marco de referencia para comparar decodificación por split contra codificar los cortes en el cromosoma.
+- DOI: https://doi.org/10.1016/j.trc.2014.01.011
+
+**Bean (1994)** — "Genetic algorithms and random keys for sequencing and optimization"
+- Introduce las *random keys*: vectores de valores reales cuyo orden inducido representa permutaciones, operables con cruzamiento y mutación estándar de codificación real.
+- Sustrato de representación de la codificación adoptada en A7 (claves de orden).
+- DOI: https://doi.org/10.1287/ijoc.6.2.154
+
+**Gonçalves & Resende (2011)** — "Biased random-key genetic algorithms for combinatorial optimization"
+- Formalizan el marco BRKGA: selección sesgada hacia la élite, cruzamiento uniforme sesgado y mutantes aleatorios sobre vectores de claves reales.
+- Referencia del operador de cruzamiento específico de random keys (en pymoo, el algoritmo BRKGA es monobjetivo).
+- DOI: https://doi.org/10.1007/s10732-010-9143-1
+
+**Martinez, Loiseau, Resende & Rodriguez (2011)** — "BRKGA algorithm for the Capacitated Arc Routing Problem"
+- Aplican BRKGA con codificación de claves aleatorias al CARP estándar (monobjetivo), con búsqueda local.
+- Evidencia de que las claves aleatorias son competitivas en CARP cuando el objetivo es escalar; el presente trabajo las combina con optimización multiobjetivo.
+- DOI: https://doi.org/10.1016/j.entcs.2011.11.026
+
 ---
 
 ## 2. Modelos de Emisiones (CO₂)
@@ -103,8 +123,8 @@
 
 | Aspecto | Decisión de diseño para GACARP | Fundamento bibliográfico |
 |---|---|---|
-| **Representación** | Permutación pura de 4.409 arcos requeridos (sin delimitadores de viaje) | Prins (2004); Lacomme et al. (2004) |
-| **Decodificador** | *Split* en DAG acotado por capacidad $Q$: variante **CO₂-split** (principal) vs. **VKT-split** (baseline). El CO₂-split permite descargas anticipadas naturales cuando el costo marginal de emisiones por carga acumulada supera el costo de retorno al sitio de descarga | Ulusoy (1985); Ghiani et al. (2001); Bektaş & Laporte (2011) |
+| **Representación** | Un único vector real de claves de orden sobre los arcos requeridos (recorrido gigante inducido por ordenamiento) | Bean (1994); Gonçalves & Resende (2011); Prins et al. (2014) |
+| **Decodificador** | Traducción lineal sin criterio de costo: los cortes salen de fracciones del prefijo factible por capacidad $Q$ (validez por construcción) y las orientaciones se ajustan por viaje con DP de dos estados. Los retornos anticipados quedan representados en el cromosoma y los decide el bucle multiobjetivo. Alternativa descartada: *split* óptimo en DAG (CO₂-split/VKT-split), que pre-decide el compromiso en el decodificador | Prins et al. (2014); Martinez et al. (2011); Ulusoy (1985) |
 | **Modelo de emisiones** | FCR lineal en carga extendido a 4 parámetros (vacío/lleno × recolección/traslado), calibrado para camión 18 t | Xiao et al. (2012); EMEP/EEA (2023); NTM (2020) |
 | **Algoritmos** | Comparación controlada de 5 paradigmas en `pymoo`: NSGA-II, SPEA2, MOEA/D, SMS-EMOA y AGE-MOEA-II | Deb (2002); Zitzler (2001); Zhang & Li (2007); Beume (2007); Panichella (2022); Blank & Deb (2020) |
 | **Búsqueda local** | 2-opt y or-opt sobre rutas decodificadas con aceptación por dominancia estricta de Pareto | Lacomme et al. (2004, 2006) |
@@ -135,3 +155,7 @@
 18. INDEC (2022). *Censo Nacional de Población, Hogares y Viviendas 2022*. https://censo.gob.ar/
 19. OpenStreetMap contributors. *Datos de la red vial (Open Database License)*. https://www.openstreetmap.org/
 20. Municipalidad de la Ciudad de Mendoza. *Datos abiertos: residuos procesados en El Borbollón*. https://datos.ciudaddemendoza.gob.ar/
+21. Prins, C., Lacomme, P., & Prodhon, C. (2014). Order-first split-second methods for vehicle routing problems: A review. *Transportation Research Part C: Emerging Technologies*, 40, 179–200. https://doi.org/10.1016/j.trc.2014.01.011
+22. Bean, J. C. (1994). Genetic algorithms and random keys for sequencing and optimization. *ORSA Journal on Computing*, 6(2), 154–160. https://doi.org/10.1287/ijoc.6.2.154
+23. Gonçalves, J. F., & Resende, M. G. C. (2011). Biased random-key genetic algorithms for combinatorial optimization. *Journal of Heuristics*, 17(5), 487–525. https://doi.org/10.1007/s10732-010-9143-1
+24. Martinez, C., Loiseau, I., Resende, M. G. C., & Rodriguez, S. (2011). BRKGA algorithm for the Capacitated Arc Routing Problem. *Electronic Notes in Theoretical Computer Science*, 281, 69–83. https://doi.org/10.1016/j.entcs.2011.11.026

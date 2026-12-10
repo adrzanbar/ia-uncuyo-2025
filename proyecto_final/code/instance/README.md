@@ -282,3 +282,41 @@ https://copert.emisia.com/wp-content/uploads/2025/10/1.A.3.b.i-iv-Road-transport
 and https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/1-energy/1-a-combustion/1-a-3-b-i-1
 (accessed 2026-12-10).
 
+## Encoding
+
+`../encoding.py` represents a complete solution as one vector of
+values in [0, 1): order keys for the giant tour and trip-fraction
+keys for the cuts. Run it from `code/` (`python3 encoding.py`) for
+the built-in checks on this instance.
+
+- **Order**: sorting the order keys gives the giant tour. Any order
+  keys produce some tour, so crossover and mutation on the keys stay
+  inside the representation.
+- **Trip cuts**: trip *k* takes `1 + floor(frac[k] · L)` arcs, where
+  `L` is the longest capacity-feasible prefix of the remaining tour.
+  Every vector therefore decodes to capacity-feasible trips — the
+  encoding carries validity by construction, with no repair step and
+  no decoder-side cost criterion. The fraction vector has `n − 1`
+  entries, one per potential trip except the last (which starts with
+  one arc remaining). Fraction entries past the trips a decoding
+  uses are inactive; canonization rewrites them to 1.0 (fill the
+  longest feasible prefix if a later cut wakes them), so inactive
+  genes carry a default instead of drifting.
+- **Orientations**: fitted per trip by a two-state DP that first
+  minimises unreachable directed legs, then deadhead distance;
+  one-way tasks keep their legal direction.
+- **Evaluation**: trips are costed leg by leg with the emission
+  model (loaded return to the plant included). Directed legs with no
+  route in the travel matrix are counted and penalised in both
+  objectives.
+
+## Solver layer (A7)
+
+`../problem.py` wraps the encoding as a pymoo problem: one real
+vector in [0, 1]^L, objectives (VKT, CO₂), with canonization as the
+mating repair step (unused fraction genes set to 1.0 on every
+offspring). `../algorithms.py` builds the five comparison algorithms
+(NSGA-II, SPEA2, MOEA/D, SMS-EMOA, AGE-MOEA-II) on that encoding with
+pymoo's standard real-coded sampling, SBX crossover, and polynomial
+mutation — no custom genetic operators. `python3 problem.py` runs a
+short NSGA-II smoke run.
