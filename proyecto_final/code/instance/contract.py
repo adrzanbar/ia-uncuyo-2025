@@ -17,7 +17,7 @@ from pathlib import Path
 import networkx as nx
 import pandas as pd
 
-DATA_DIR = Path(__file__).parent.parent / "data"
+DATA_DIR = Path(__file__).parent.parent.parent / "data"
 OSM_FILTERED_PATH = DATA_DIR / "osm_filtered.graphml"
 OSM_CONTRACTED_PATH = DATA_DIR / "osm_contracted.graphml"
 TASKS_CSV = DATA_DIR / "tasks.csv"

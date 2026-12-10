@@ -9,9 +9,9 @@ reference period 2023-2024. A single calibration scale factor then makes
 the total match the reference daily tonnage exactly; the factor is
 reported in the metadata.
 
-Inputs (../data/): tasks.csv, nodes.csv, censo2022_radios_capital.geojson,
+Inputs (../../data/): tasks.csv, nodes.csv, censo2022_radios_capital.geojson,
 censo2022_poblacion_capital.csv, borbollon_mensual.csv
-Outputs (../data/): tasks_demand.csv, demand_allocation.json
+Outputs (../../data/): tasks_demand.csv, demand_allocation.json
 """
 
 import json
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 from shapely.geometry import LineString, Point
 
-DATA_DIR = Path(__file__).parent.parent / "data"
+DATA_DIR = Path(__file__).parent.parent.parent / "data"
 TASKS_CSV = DATA_DIR / "tasks.csv"
 NODES_CSV = DATA_DIR / "nodes.csv"
 RADIOS_GEOJSON = DATA_DIR / "censo2022_radios_capital.geojson"

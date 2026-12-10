@@ -7,11 +7,12 @@ Two graph layers from the network module:
 - service graph (filtered streets): defines the tasks and decision nodes;
 - travel graph (every drivable road): routes trucks between tasks and
   to/from the depot. Travel uses a wider-area download merged with the
-  Capital driving graph, so trunk carriageways and roads just outside
-  the department are available for driving (never as service tasks).
+  Capital driving graph; trunk carriageways and roads just outside the
+  department carry travel arcs here, while service tasks come only
+  from the service graph.
 
 Matrix layout: indices 0..n-1 follow nodes.csv row order; index n is
-the depot. Outputs (../data/): dist.npy, time.npy, instance_meta.json
+the depot. Outputs (../../data/): dist.npy, time.npy, instance_meta.json
 """
 
 import json
@@ -25,7 +26,7 @@ import pandas as pd
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
-DATA_DIR = Path(__file__).parent.parent / "data"
+DATA_DIR = Path(__file__).parent.parent.parent / "data"
 DRIVING_PATH = DATA_DIR / "osm_driving.graphml"
 NODES_CSV = DATA_DIR / "nodes.csv"
 TASKS_CSV = DATA_DIR / "tasks.csv"
