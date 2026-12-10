@@ -16820,7 +16820,7 @@
       <data key="d10">secondary</data>
       <data key="d11">4</data>
       <data key="d19">40</data>
-      <data key="d12">Avenida Juan Gregorio de Las Heras;Avenida Juan Bautista Justo</data>
+      <data key="d12">Avenida Juan Bautista Justo;Avenida Juan Gregorio de Las Heras</data>
       <data key="d13">False</data>
       <data key="d21">8 Norte</data>
       <data key="d14">True</data>
@@ -16985,7 +16985,7 @@
     <edge source="437558475" target="3811707979" id="0">
       <data key="d22">1496323586;221824464;1585897786;995986430;995986431</data>
       <data key="d10">tertiary</data>
-      <data key="d11">2;4</data>
+      <data key="d11">4;2</data>
       <data key="d19">40</data>
       <data key="d12">Coronel Pedro Regalado de la Plaza</data>
       <data key="d13">False</data>
@@ -17417,7 +17417,7 @@
       <data key="d10">secondary</data>
       <data key="d11">2</data>
       <data key="d19">40</data>
-      <data key="d12">Pedro Molina;Fray Luis Beltrán</data>
+      <data key="d12">Fray Luis Beltrán;Pedro Molina</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">41.313382714013414</data>
@@ -17518,7 +17518,7 @@
       <data key="d22">421809024;1012682496;561083020;162044303</data>
       <data key="d10">tertiary</data>
       <data key="d19">40</data>
-      <data key="d12">Juan Bautista Alberdi;Aristóbulo del Valle</data>
+      <data key="d12">Aristóbulo del Valle;Juan Bautista Alberdi</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">39.78264451032351</data>
@@ -20745,7 +20745,7 @@
       <data key="d10">secondary</data>
       <data key="d11">1</data>
       <data key="d19">40</data>
-      <data key="d12">Martín Palero;Pedro Pascual Segura</data>
+      <data key="d12">Pedro Pascual Segura;Martín Palero</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">35.80888307622486</data>
@@ -20894,7 +20894,7 @@
       <data key="d10">tertiary</data>
       <data key="d11">2</data>
       <data key="d19">40</data>
-      <data key="d12">Brasil;Antonio Luis Berutti</data>
+      <data key="d12">Antonio Luis Berutti;Brasil</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">39.95606100155257</data>
@@ -21376,7 +21376,7 @@
       <data key="d22">1462243240;1500888273;95992173;1462243239</data>
       <data key="d10">residential</data>
       <data key="d11">2</data>
-      <data key="d12">Corrientes;Correa Saa</data>
+      <data key="d12">Correa Saa;Corrientes</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">51.813380516050756</data>
@@ -21499,7 +21499,7 @@
       <data key="d11">2</data>
       <data key="d19">50</data>
       <data key="d12">Boulogne Sur Mer</data>
-      <data key="d21">RP13;16 Oeste;RP13</data>
+      <data key="d21">RP13;RP13;16 Oeste</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">75.24872871862792</data>
@@ -21627,7 +21627,7 @@
       <data key="d22">254799608;223622283</data>
       <data key="d10">secondary</data>
       <data key="d11">4</data>
-      <data key="d12">Avenida Juan Gregorio de Las Heras;Avenida Juan Bautista Justo</data>
+      <data key="d12">Avenida Juan Bautista Justo;Avenida Juan Gregorio de Las Heras</data>
       <data key="d21">8 Norte</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
@@ -22523,7 +22523,7 @@
       <data key="d22">582970421;95170775</data>
       <data key="d10">residential</data>
       <data key="d11">1</data>
-      <data key="d12">Los Plátanos;Las Palmeras</data>
+      <data key="d12">Las Palmeras;Los Plátanos</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">130.18225434771745</data>
@@ -22784,7 +22784,7 @@
       <data key="d22">665994147;95689046</data>
       <data key="d10">residential</data>
       <data key="d11">1</data>
-      <data key="d12">Las Palmeras;Paseo Las Palmeras</data>
+      <data key="d12">Paseo Las Palmeras;Las Palmeras</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">448.95564848186706</data>
@@ -24613,7 +24613,7 @@
       <data key="d10">residential</data>
       <data key="d11">1</data>
       <data key="d19">40</data>
-      <data key="d12">Santa Cruz;Francisco Álvarez</data>
+      <data key="d12">Francisco Álvarez;Santa Cruz</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">216.18346016160652</data>
@@ -25767,7 +25767,7 @@
       <data key="d22">874197184;1429637931;1429541500;348056168</data>
       <data key="d10">residential</data>
       <data key="d11">4</data>
-      <data key="d12">Huarpes;José Penna</data>
+      <data key="d12">José Penna;Huarpes</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">49.784190827494044</data>
@@ -28787,7 +28787,7 @@
       <data key="d10">tertiary</data>
       <data key="d11">2</data>
       <data key="d19">50</data>
-      <data key="d12">Tiburcio Benegas;Carlos Pellegrini</data>
+      <data key="d12">Carlos Pellegrini;Tiburcio Benegas</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">46.252426953901164</data>
@@ -29885,7 +29885,7 @@
       <data key="d22">1462243240;1500888273;95992173;1462243239</data>
       <data key="d10">residential</data>
       <data key="d11">2</data>
-      <data key="d12">Corrientes;Correa Saa</data>
+      <data key="d12">Correa Saa;Corrientes</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">51.813380516050756</data>
@@ -30100,7 +30100,7 @@
     <edge source="1091464251" target="1130920295" id="0">
       <data key="d22">995888448;995888449;1462244326;810490895</data>
       <data key="d10">secondary</data>
-      <data key="d12">Perú;Doctor Moreno</data>
+      <data key="d12">Doctor Moreno;Perú</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">40.95157645077785</data>
@@ -31674,7 +31674,7 @@
       <data key="d10">tertiary</data>
       <data key="d11">2</data>
       <data key="d19">50</data>
-      <data key="d12">Tiburcio Benegas;Carlos Pellegrini</data>
+      <data key="d12">Carlos Pellegrini;Tiburcio Benegas</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">46.25242695390117</data>
@@ -35139,7 +35139,7 @@
       <data key="d11">2</data>
       <data key="d19">50</data>
       <data key="d12">Boulogne Sur Mer</data>
-      <data key="d21">RP13;16 Oeste;RP13</data>
+      <data key="d21">RP13;RP13;16 Oeste</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">75.24872871862792</data>
@@ -36373,7 +36373,7 @@
     <edge source="1111103374" target="437560087" id="0">
       <data key="d22">95894233;37430684</data>
       <data key="d10">residential</data>
-      <data key="d12">José Videla Castillo;Justo José de Urquiza</data>
+      <data key="d12">Justo José de Urquiza;José Videla Castillo</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">258.94726775229634</data>
@@ -36796,7 +36796,7 @@
       <data key="d11">2</data>
       <data key="d19">50</data>
       <data key="d12">Boulogne Sur Mer</data>
-      <data key="d21">RP13;16 Oeste;RP13</data>
+      <data key="d21">RP13;RP13;16 Oeste</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">397.89641598496246</data>
@@ -37595,7 +37595,7 @@
     <edge source="1130920375" target="1132417125" id="0">
       <data key="d22">652985760;97682407</data>
       <data key="d10">residential</data>
-      <data key="d11">2;1</data>
+      <data key="d11">1;2</data>
       <data key="d12">Bernardo Houssay;Ing. Cesare Cipolletti</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
@@ -37812,7 +37812,7 @@
       <data key="d10">secondary</data>
       <data key="d11">2</data>
       <data key="d19">40</data>
-      <data key="d12">Perú;San Miguel</data>
+      <data key="d12">San Miguel;Perú</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">33.30066001768553</data>
@@ -37936,7 +37936,7 @@
       <data key="d22">97682401;97834301</data>
       <data key="d10">tertiary</data>
       <data key="d11">2</data>
-      <data key="d12">Bernardo Houssay;Ingeniero Enrique Mosconi</data>
+      <data key="d12">Ingeniero Enrique Mosconi;Bernardo Houssay</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">108.78179910323446</data>
@@ -43300,7 +43300,7 @@
     <edge source="1132376574" target="1132376894" id="0">
       <data key="d22">97828251;97828279</data>
       <data key="d10">residential</data>
-      <data key="d12">Chile;Florentino Ameghino</data>
+      <data key="d12">Florentino Ameghino;Chile</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">200.4325042378834</data>
@@ -44423,7 +44423,7 @@
     <edge source="1132376894" target="1132376574" id="0">
       <data key="d22">97828251;97828279</data>
       <data key="d10">residential</data>
-      <data key="d12">Chile;Florentino Ameghino</data>
+      <data key="d12">Florentino Ameghino;Chile</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">200.4325042378834</data>
@@ -47295,8 +47295,8 @@
     <edge source="1132417125" target="1130920375" id="0">
       <data key="d22">652985760;97682407</data>
       <data key="d10">residential</data>
-      <data key="d11">2;1</data>
-      <data key="d12">Ing. Cesare Cipolletti;Bernardo Houssay</data>
+      <data key="d11">1;2</data>
+      <data key="d12">Bernardo Houssay;Ing. Cesare Cipolletti</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">216.82762455564904</data>
@@ -48057,7 +48057,7 @@
     <edge source="1132443807" target="1132443835" id="0">
       <data key="d22">97837456;97837458;97837460</data>
       <data key="d10">residential</data>
-      <data key="d12">Laguna Blanca;Las Pircas;Los Papagallos</data>
+      <data key="d12">Las Pircas;Los Papagallos;Laguna Blanca</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">246.21911607749905</data>
@@ -48156,7 +48156,7 @@
     <edge source="1132443814" target="1132443834" id="0">
       <data key="d22">97837452;97837453;97837462</data>
       <data key="d10">residential</data>
-      <data key="d12">Llancanelo;Laguna Blanca;Santa María</data>
+      <data key="d12">Laguna Blanca;Santa María;Llancanelo</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">343.8518707389809</data>
@@ -48379,7 +48379,7 @@
     <edge source="1132443833" target="3460831448" id="0">
       <data key="d22">97848635;338916124</data>
       <data key="d10">residential</data>
-      <data key="d12">Ejército de los Andes;El Plumerillo</data>
+      <data key="d12">El Plumerillo;Ejército de los Andes</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">125.77919772768664</data>
@@ -48412,7 +48412,7 @@
     <edge source="1132443834" target="1132443814" id="0">
       <data key="d22">97837452;97837453;97837462</data>
       <data key="d10">residential</data>
-      <data key="d12">Llancanelo;Laguna Blanca;Santa María</data>
+      <data key="d12">Santa María;Llancanelo;Laguna Blanca</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">343.8518707389809</data>
@@ -48444,7 +48444,7 @@
     <edge source="1132443835" target="1132443807" id="0">
       <data key="d22">97837456;97837458;97837460</data>
       <data key="d10">residential</data>
-      <data key="d12">Laguna Blanca;Los Papagallos;Las Pircas</data>
+      <data key="d12">Las Pircas;Los Papagallos;Laguna Blanca</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">246.21911607749905</data>
@@ -48934,7 +48934,7 @@
     <edge source="1132515720" target="1132515883" id="0">
       <data key="d22">97848624;97848651;97848646</data>
       <data key="d10">residential</data>
-      <data key="d12">Sierra Pintada;Canota;Cerro del Plata</data>
+      <data key="d12">Sierra Pintada;Cerro del Plata;Canota</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">346.26425438658055</data>
@@ -49775,7 +49775,7 @@
     <edge source="1132515833" target="1132515867" id="0">
       <data key="d22">97848664;97848665</data>
       <data key="d10">residential</data>
-      <data key="d12">Los Ceibos;Los Nogales</data>
+      <data key="d12">Los Nogales;Los Ceibos</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">205.72831215127917</data>
@@ -50074,7 +50074,7 @@
     <edge source="1132515867" target="1132515833" id="0">
       <data key="d22">97848664;97848665</data>
       <data key="d10">residential</data>
-      <data key="d12">Los Ceibos;Los Nogales</data>
+      <data key="d12">Los Nogales;Los Ceibos</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">205.72831215127917</data>
@@ -50375,7 +50375,7 @@
     <edge source="1132515900" target="1132515985" id="0">
       <data key="d22">97848664;97848636</data>
       <data key="d10">residential</data>
-      <data key="d12">El Plumerillo;Los Nogales</data>
+      <data key="d12">Los Nogales;El Plumerillo</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">122.25832699374467</data>
@@ -50894,7 +50894,7 @@
     <edge source="1132515954" target="1132515979" id="0">
       <data key="d22">97848682;97848662</data>
       <data key="d10">residential</data>
-      <data key="d12">Vallecito;Los Nogales</data>
+      <data key="d12">Los Nogales;Vallecito</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">185.97766428977397</data>
@@ -51006,7 +51006,7 @@
     <edge source="1132515979" target="1132515954" id="0">
       <data key="d22">97848682;97848662</data>
       <data key="d10">residential</data>
-      <data key="d12">Vallecito;Los Nogales</data>
+      <data key="d12">Los Nogales;Vallecito</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">185.97766428977397</data>
@@ -51061,7 +51061,7 @@
     <edge source="1132515985" target="1132515900" id="0">
       <data key="d22">97848664;97848636</data>
       <data key="d10">residential</data>
-      <data key="d12">El Plumerillo;Los Nogales</data>
+      <data key="d12">Los Nogales;El Plumerillo</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">122.25832699374467</data>
@@ -52241,7 +52241,7 @@
     <edge source="1132550098" target="1132550196" id="1">
       <data key="d22">97852002;97851978;97851983</data>
       <data key="d10">residential</data>
-      <data key="d12">Los Viscos;Los Cedros;De los Sauces</data>
+      <data key="d12">Los Cedros;De los Sauces;Los Viscos</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">202.90740077306762</data>
@@ -53420,7 +53420,7 @@
     <edge source="1132550180" target="6062109314" id="0">
       <data key="d22">234910712;824536169</data>
       <data key="d10">residential</data>
-      <data key="d12">Ciudad de San Felipe;Atahualpa Yupanqui</data>
+      <data key="d12">Atahualpa Yupanqui;Ciudad de San Felipe</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">664.3880426726492</data>
@@ -53757,7 +53757,7 @@
     <edge source="1132550194" target="1132550085" id="0">
       <data key="d22">97851985;500479995</data>
       <data key="d10">residential</data>
-      <data key="d12">Las Magnolias;Avenida De Los Paraisos</data>
+      <data key="d12">Avenida De Los Paraisos;Las Magnolias</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">152.57621019142465</data>
@@ -53779,7 +53779,7 @@
     <edge source="1132550196" target="1132550098" id="1">
       <data key="d22">97851978;97852002;97851983</data>
       <data key="d10">residential</data>
-      <data key="d12">Los Cedros;Los Viscos;De los Sauces</data>
+      <data key="d12">Los Cedros;De los Sauces;Los Viscos</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">202.90740077306762</data>
@@ -54140,7 +54140,7 @@
     <edge source="1132726095" target="5065117983" id="0">
       <data key="d22">97866024;95829937</data>
       <data key="d10">residential</data>
-      <data key="d12">Paseo Agrimensor Barrera;Paseo Camino Del Medio</data>
+      <data key="d12">Paseo Camino Del Medio;Paseo Agrimensor Barrera</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">653.4262563422078</data>
@@ -54280,7 +54280,7 @@
     <edge source="1140788540" target="1085863393" id="0">
       <data key="d22">874197179;1429541499;93622309;1429637927</data>
       <data key="d10">residential</data>
-      <data key="d12">Bernardo O'Higgins;Coronel Juan Esteban Rodríguez</data>
+      <data key="d12">Coronel Juan Esteban Rodríguez;Bernardo O'Higgins</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">30.503125678156547</data>
@@ -55293,7 +55293,7 @@
     <edge source="1254637701" target="1254637704" id="1">
       <data key="d22">1164749968;1447832957;109650807</data>
       <data key="d10">residential</data>
-      <data key="d12">Doctor Teodoro Schestakow;Doctor Ramón Carrillo</data>
+      <data key="d12">Doctor Ramón Carrillo;Doctor Teodoro Schestakow</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">456.4964173749081</data>
@@ -57531,7 +57531,7 @@
     <edge source="1404858851" target="1112443230" id="0">
       <data key="d22">96011216;128309633;128309628</data>
       <data key="d10">primary</data>
-      <data key="d11">2;4</data>
+      <data key="d11">4;2</data>
       <data key="d19">50</data>
       <data key="d12">Avenida Champagnat</data>
       <data key="d13">False</data>
@@ -58884,7 +58884,7 @@
     <edge source="1728999957" target="1091465820" id="0">
       <data key="d22">1462243233;1462243234;1544628555;95744517</data>
       <data key="d10">residential</data>
-      <data key="d12">Catamarca;Pascual Toso</data>
+      <data key="d12">Pascual Toso;Catamarca</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">39.84433745886907</data>
@@ -59845,7 +59845,7 @@
     <edge source="1745669680" target="1745669722" id="0">
       <data key="d22">162724921;162725187</data>
       <data key="d10">residential</data>
-      <data key="d12">Los Jumes;Los Junquillos</data>
+      <data key="d12">Los Junquillos;Los Jumes</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">225.73245823837502</data>
@@ -60274,7 +60274,7 @@
     <edge source="1745669697" target="2607420252" id="0">
       <data key="d22">162725179;1314064661</data>
       <data key="d10">residential</data>
-      <data key="d12">Gabriela Mistral;Soberanía Nacional</data>
+      <data key="d12">Soberanía Nacional;Gabriela Mistral</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">145.92943344608472</data>
@@ -60702,7 +60702,7 @@
     <edge source="1745669722" target="1745669680" id="0">
       <data key="d22">162724921;162725187</data>
       <data key="d10">residential</data>
-      <data key="d12">Los Jumes;Los Junquillos</data>
+      <data key="d12">Los Junquillos;Los Jumes</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">225.73245823837502</data>
@@ -65026,7 +65026,7 @@
       <data key="d22">252945265;1496323575</data>
       <data key="d10">secondary</data>
       <data key="d11">3</data>
-      <data key="d12">Avenida Colón;Arístides Villanueva</data>
+      <data key="d12">Arístides Villanueva;Avenida Colón</data>
       <data key="d13">True</data>
       <data key="d21">Eje 0</data>
       <data key="d14">False</data>
@@ -66337,7 +66337,7 @@
       <data key="d22">377778676;768705406</data>
       <data key="d10">residential</data>
       <data key="d11">4</data>
-      <data key="d12">Avenida Godoy Cruz;Avenida Roque Sáenz Peña</data>
+      <data key="d12">Avenida Roque Sáenz Peña;Avenida Godoy Cruz</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">69.74657807977323</data>
@@ -69629,7 +69629,7 @@
     <edge source="2180037563" target="2180037566" id="0">
       <data key="d22">532451139;207755019;532451140</data>
       <data key="d10">living_street</data>
-      <data key="d12">Martina Chapanay;Pasaje Las Glicinas;Exequiel Tabanera</data>
+      <data key="d12">Pasaje Las Glicinas;Exequiel Tabanera;Martina Chapanay</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">152.272538864085</data>
@@ -69891,7 +69891,7 @@
     <edge source="2454635229" target="7174347001" id="0">
       <data key="d22">237583203;1314064670</data>
       <data key="d10">residential</data>
-      <data key="d12">Prospero Velazquez;Gaspar Martinez</data>
+      <data key="d12">Gaspar Martinez;Prospero Velazquez</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">145.60874583746292</data>
@@ -70888,7 +70888,7 @@
     <edge source="2607421020" target="2607421028" id="1">
       <data key="d22">762744490;1314064660;254983924</data>
       <data key="d10">residential</data>
-      <data key="d12">Libertad;Algarrobal;Las Rosas</data>
+      <data key="d12">Algarrobal;Libertad;Las Rosas</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">233.71762725672536</data>
@@ -72695,7 +72695,7 @@
     <edge source="2964607340" target="5771672124" id="0">
       <data key="d22">360727452;865749854</data>
       <data key="d10">residential</data>
-      <data key="d12">Calle 40;Calle 41</data>
+      <data key="d12">Calle 41;Calle 40</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">163.83272974735883</data>
@@ -74171,7 +74171,7 @@
     <edge source="2964720925" target="2964720927" id="0">
       <data key="d22">1314064675;292914958</data>
       <data key="d10">residential</data>
-      <data key="d12">Calle 26;Calle 31 C</data>
+      <data key="d12">Calle 31 C;Calle 26</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">193.6048751482782</data>
@@ -74226,7 +74226,7 @@
     <edge source="2964720927" target="2964720925" id="0">
       <data key="d22">1314064675;292914958</data>
       <data key="d10">residential</data>
-      <data key="d12">Calle 26;Calle 31 C</data>
+      <data key="d12">Calle 31 C;Calle 26</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">193.60487514827824</data>
@@ -74325,7 +74325,7 @@
     <edge source="2964720930" target="7178024710" id="0">
       <data key="d22">1314064673;292914958</data>
       <data key="d10">residential</data>
-      <data key="d12">Calle 26;Calle 24</data>
+      <data key="d12">Calle 24;Calle 26</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">88.3833177071153</data>
@@ -75153,7 +75153,7 @@
     <edge source="3460831448" target="1132443833" id="0">
       <data key="d22">97848635;338916124</data>
       <data key="d10">residential</data>
-      <data key="d12">Ejército de los Andes;El Plumerillo</data>
+      <data key="d12">El Plumerillo;Ejército de los Andes</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">125.77919772768664</data>
@@ -75807,7 +75807,7 @@
       <data key="d10">tertiary</data>
       <data key="d11">2</data>
       <data key="d19">20</data>
-      <data key="d12">Bernardo Houssay;Ingeniero Enrique Mosconi</data>
+      <data key="d12">Ingeniero Enrique Mosconi;Bernardo Houssay</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">108.78179910323448</data>
@@ -76281,7 +76281,7 @@
       <data key="d22">1317036744;162108747</data>
       <data key="d10">tertiary</data>
       <data key="d19">40</data>
-      <data key="d12">Bajada de Arrollabes;San Rafael</data>
+      <data key="d12">San Rafael;Bajada de Arrollabes</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">8.64265022858513</data>
@@ -76360,7 +76360,7 @@
     <edge source="4598279428" target="5443325935" id="0">
       <data key="d22">464744770;464744764</data>
       <data key="d10">unclassified</data>
-      <data key="d12">Salida del Monumento;Acceso al Monumento</data>
+      <data key="d12">Acceso al Monumento;Salida del Monumento</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">99.72487155097907</data>
@@ -77357,7 +77357,7 @@
     <edge source="5283206374" target="7178024719" id="0">
       <data key="d22">546728632;1314064665</data>
       <data key="d10">residential</data>
-      <data key="d12">Calle 16;Calle12A</data>
+      <data key="d12">Calle12A;Calle 16</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">153.02209474552896</data>
@@ -78926,7 +78926,7 @@
       <data key="d11">2</data>
       <data key="d19">50</data>
       <data key="d12">Boulogne Sur Mer</data>
-      <data key="d21">RP13;16 Oeste;RP13</data>
+      <data key="d21">RP13;RP13;16 Oeste</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">397.8964159849624</data>
@@ -79110,7 +79110,7 @@
       <data key="d22">1317036744;162108747</data>
       <data key="d10">tertiary</data>
       <data key="d19">40</data>
-      <data key="d12">Bajada de Arrollabes;San Rafael</data>
+      <data key="d12">San Rafael;Bajada de Arrollabes</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">8.64265022858513</data>
@@ -79291,7 +79291,7 @@
       <data key="d22">95829945;582970420</data>
       <data key="d10">residential</data>
       <data key="d11">1</data>
-      <data key="d12">Los Plátanos;Las Palmeras</data>
+      <data key="d12">Las Palmeras;Los Plátanos</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">151.1426806025614</data>
@@ -79798,7 +79798,7 @@
     <edge source="5771672124" target="2964607340" id="0">
       <data key="d22">360727452;865749854</data>
       <data key="d10">residential</data>
-      <data key="d12">Calle 40;Calle 41</data>
+      <data key="d12">Calle 41;Calle 40</data>
       <data key="d13">False</data>
       <data key="d26">False;True</data>
       <data key="d15">163.83272974735883</data>
@@ -80942,7 +80942,7 @@
     <edge source="6062109314" target="1132550180" id="0">
       <data key="d22">234910712;824536169</data>
       <data key="d10">residential</data>
-      <data key="d12">Ciudad de San Felipe;Atahualpa Yupanqui</data>
+      <data key="d12">Atahualpa Yupanqui;Ciudad de San Felipe</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">664.3880426726494</data>
@@ -81820,7 +81820,7 @@
     <edge source="7174347001" target="2454635229" id="0">
       <data key="d22">237583203;1314064670</data>
       <data key="d10">residential</data>
-      <data key="d12">Prospero Velazquez;Gaspar Martinez</data>
+      <data key="d12">Gaspar Martinez;Prospero Velazquez</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">145.60874583746292</data>
@@ -81928,7 +81928,7 @@
       <data key="d22">377778676;768705406</data>
       <data key="d10">residential</data>
       <data key="d11">4</data>
-      <data key="d12">Avenida Godoy Cruz;Avenida Roque Sáenz Peña</data>
+      <data key="d12">Avenida Roque Sáenz Peña;Avenida Godoy Cruz</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">69.74657807977323</data>
@@ -82679,7 +82679,7 @@
     <edge source="7178024710" target="2964720930" id="0">
       <data key="d22">1314064673;292914958</data>
       <data key="d10">residential</data>
-      <data key="d12">Calle 26;Calle 24</data>
+      <data key="d12">Calle 24;Calle 26</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">88.3833177071153</data>
@@ -84095,7 +84095,7 @@
     <edge source="8064207852" target="8070330565" id="0">
       <data key="d22">95723792;1462073722;95002516;1436586645</data>
       <data key="d10">secondary</data>
-      <data key="d11">2;1</data>
+      <data key="d11">1;2</data>
       <data key="d12">San Vicente</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
@@ -84546,7 +84546,7 @@
     <edge source="8069709703" target="8069709721" id="0">
       <data key="d22">1314064683;126815627</data>
       <data key="d10">living_street</data>
-      <data key="d12">Francisco Maida;Evaristo Paredes</data>
+      <data key="d12">Evaristo Paredes;Francisco Maida</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">125.74833567385167</data>
@@ -84601,7 +84601,7 @@
     <edge source="8069709721" target="8069709703" id="0">
       <data key="d22">1314064683;126815627</data>
       <data key="d10">living_street</data>
-      <data key="d12">Francisco Maida;Evaristo Paredes</data>
+      <data key="d12">Evaristo Paredes;Francisco Maida</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">125.74833567385167</data>
@@ -84633,7 +84633,7 @@
     <edge source="8069709722" target="1998151518" id="0">
       <data key="d22">1314064681;189157153</data>
       <data key="d10">residential</data>
-      <data key="d12">Aldo Giordano;Santiago Felipe Llaver</data>
+      <data key="d12">Santiago Felipe Llaver;Aldo Giordano</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">152.81646362353248</data>
@@ -84779,7 +84779,7 @@
     <edge source="8070330566" target="1109661235" id="0">
       <data key="d22">95002513;95723811;1462073721;865803454</data>
       <data key="d10">secondary</data>
-      <data key="d11">2;1</data>
+      <data key="d11">1;2</data>
       <data key="d12">San Vicente</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
@@ -89254,7 +89254,7 @@
       <data key="d10">secondary</data>
       <data key="d11">2</data>
       <data key="d19">40</data>
-      <data key="d12">Teniente Coronel Luis Beltrán;Manuel Belgrano</data>
+      <data key="d12">Manuel Belgrano;Teniente Coronel Luis Beltrán</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">34.98218120315106</data>
@@ -90218,7 +90218,7 @@
     <edge source="13741148513" target="437561644" id="0">
       <data key="d22">160931217;93892891;1462243237;1462243238</data>
       <data key="d10">residential</data>
-      <data key="d12">Uruguay;San Luis</data>
+      <data key="d12">San Luis;Uruguay</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">47.1298853653597</data>
@@ -90467,7 +90467,7 @@
       <data key="d17">30</data>
       <data key="d18">0.0047507358972984125</data>
     </edge>
-    <data key="d0">2026-12-10 00:42:45</data>
+    <data key="d0">2026-12-10 03:30:13</data>
     <data key="d1">OSMnx 2.2.0</data>
     <data key="d2">epsg:4326</data>
     <data key="d3">True</data>

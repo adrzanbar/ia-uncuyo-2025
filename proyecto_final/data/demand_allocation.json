@@ -20,18 +20,18 @@
   },
   "implied_per_capita_kg_day_before_calibration": 1.5168783355548932,
   "calibration": {
-    "raw_total_kg": 185935.91261564769,
+    "raw_total_kg": 185935.9126156477,
     "scale_factor": 1.009275726476203,
-    "final_total_kg": 187660.58399999997,
-    "difference_kg": -0.019283173634903505,
+    "final_total_kg": 187660.577,
+    "difference_kg": -0.0262831736181397,
     "tolerance": "final total equals the daily target after the reported scale factor is applied"
   },
   "allocation": {
-    "n_tasks": 4234,
+    "n_tasks": 4224,
     "tasks_without_pieces": [],
     "zero_kg_tasks": 3,
     "min_kg": 0.0,
-    "mean_kg": 44.32229192253188,
+    "mean_kg": 44.42721993371212,
     "max_kg": 1006.864,
     "outside_radio_length_m": 33582.36321888899,
     "tasks_with_outside_length": 307,

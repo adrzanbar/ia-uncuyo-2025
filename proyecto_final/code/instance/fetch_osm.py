@@ -20,6 +20,13 @@ DATA_DIR = Path(__file__).parent.parent.parent / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
 OSM_DRIVING_PATH = DATA_DIR / "osm_driving.graphml"
+OSM_WIDE_PATH = DATA_DIR / "osm_wide_driving.graphml"
+
+# Wider-area rectangle (west, south, east, north) around the Capital
+# department and the El Borbollón plant, with margins so boundary
+# streets continue past the department edge instead of ending at the
+# download polygon. Used to classify genuine street termini.
+WIDE_BBOX = (-69.02, -32.95, -68.70, -32.70)
 OSM_FILTERED_PATH = DATA_DIR / "osm_filtered.graphml"
 META_PATH = DATA_DIR / "osm_meta.json"
 
@@ -37,6 +44,16 @@ HIGHWAY_FILTER = [
 ]
 
 NETWORK_TYPE = "drive"
+
+
+def download_wide_network():
+    """Drivable network of the wider area around Capital and the plant."""
+    ox.settings.use_cache = True
+    ox.settings.cache_folder = str(DATA_DIR / "osm_cache")
+    G = ox.graph_from_bbox(
+        WIDE_BBOX, network_type="drive", simplify=True)
+    print(f"Wide download: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
+    return G
 
 
 def download_osm_network():
@@ -162,7 +179,8 @@ def _length_km(G):
     return sum(float(data.get("length_m", 0)) for _, _, _, data in G.edges(keys=True, data=True)) / 1000
 
 
-def compute_network_stats(G, driving_nodes, driving_edges, driving_length_km):
+def compute_network_stats(G, driving_nodes, driving_edges, driving_length_km,
+                        wide_nodes=0, wide_edges=0, wide_length_km=0.0):
     """Provenance and counts for both graphs (driving and service)."""
     total_length_km = _length_km(G)
     lons = [float(data["x"]) for _, data in G.nodes(data=True)]
@@ -180,6 +198,10 @@ def compute_network_stats(G, driving_nodes, driving_edges, driving_length_km):
         "driving_nodes": driving_nodes,
         "driving_edges": driving_edges,
         "driving_total_length_km": round(driving_length_km, 1),
+        "wide_bbox_west_south_east_north": list(WIDE_BBOX),
+        "wide_driving_nodes": wide_nodes,
+        "wide_driving_edges": wide_edges,
+        "wide_driving_total_length_km": round(wide_length_km, 1),
         "nodes": G.number_of_nodes(),
         "edges": G.number_of_edges(),
         "total_length_km": round(total_length_km, 1),
@@ -208,12 +230,22 @@ def main():
     print(f"Saving driving graph to {OSM_DRIVING_PATH}")
     nx.write_graphml(G, OSM_DRIVING_PATH)
 
-    # Service graph: highway filter + largest weakly connected component
+    # Wider-area driving graph: streets continuing past the department
+    # boundary, used to tell genuine termini from polygon-truncation ends
+    wide = clean_graph_for_graphml(download_wide_network())
+    wide = add_edge_attributes(wide)
+    wide_nodes, wide_edges = wide.number_of_nodes(), wide.number_of_edges()
+    wide_length_km = _length_km(wide)
+    print(f"Saving wide driving graph to {OSM_WIDE_PATH}")
+    nx.write_graphml(wide, OSM_WIDE_PATH)
+
+    # Service graph: highway filter over the department driving graph
     G = filter_network(G)
 
     # Compute stats
     stats = compute_network_stats(
-        G, driving_nodes, driving_edges, driving_length_km)
+        G, driving_nodes, driving_edges, driving_length_km,
+        wide_nodes, wide_edges, wide_length_km)
     print(f"\nNetwork Statistics:")
     for k, v in stats.items():
         print(f"  {k}: {v}")

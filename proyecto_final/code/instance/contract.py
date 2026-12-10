@@ -23,6 +23,8 @@ OSM_CONTRACTED_PATH = DATA_DIR / "osm_contracted.graphml"
 TASKS_CSV = DATA_DIR / "tasks.csv"
 NODES_CSV = DATA_DIR / "nodes.csv"
 CONTRACT_META_PATH = DATA_DIR / "contract_meta.json"
+DRIVING_PATH = DATA_DIR / "osm_driving.graphml"
+WIDE_DRIVING_PATH = DATA_DIR / "osm_wide_driving.graphml"
 
 MATCH_TOLERANCE_M = 1.0
 
@@ -304,17 +306,21 @@ def save_nodes_csv(GC, path):
     print(f"Saved {len(rows)} nodes to {path}")
 
 
-def verify(streets, tasks, GC):
+def verify(streets, tasks, GC, excluded_tasks=(), excluded_osm_ids=()):
     """Length and connectivity preservation, recorded as metadata."""
     streets_km = sum(s["length_m"] for s in streets) / 1000
     tasks_km = sum(t["len_m"] for t in tasks) / 1000
+    excluded_km = sum(t["len_m"] for t in excluded_tasks) / 1000
     meta = {
         "n_streets_filtered": len(streets),
         "streets_total_length_km": round(streets_km, 3),
         "n_tasks": len(tasks),
         "n_decision_nodes": GC.number_of_nodes(),
         "tasks_total_length_km": round(tasks_km, 3),
-        "length_difference_m": round((streets_km - tasks_km) * 1000, 1),
+        "excluded_terminal_tasks": len(excluded_tasks),
+        "excluded_terminal_length_m": round(excluded_km * 1000, 1),
+        "excluded_terminal_node_osm_ids": sorted(excluded_osm_ids),
+        "length_difference_m": round((streets_km - tasks_km - excluded_km) * 1000, 1),
         "dir_counts": {str(k): v for k, v in sorted(Counter(t["dir"] for t in tasks).items())},
         "avg_task_length_m": round(tasks_km * 1000 / len(tasks), 1),
         "weakly_connected_contracted": nx.is_weakly_connected(GC),
@@ -337,13 +343,45 @@ def main():
     tasks, decision = contract_chains(streets)
     print(f"Tasks: {len(tasks)}, decision nodes: {len(decision)}")
 
+    # General rule, no list: a service street incident to a terminus of
+    # the merged drivable network (Capital driving graph plus the
+    # wider-area graph, so boundary streets continuing outside the
+    # department are not false termini) is not a service task — a truck
+    # cannot both enter and leave it. The street remains in the
+    # driving graphs for travelling.
+    from collections import Counter
+    outdeg = Counter()
+    indeg = Counter()
+    all_nodes = set()
+    for path in (DRIVING_PATH, WIDE_DRIVING_PATH):
+        graph = nx.read_graphml(path)
+        for node in graph.nodes():
+            all_nodes.add(str(node))
+        for u, v in graph.edges():
+            outdeg[str(u)] += 1
+            indeg[str(v)] += 1
+    terminus_osm_ids = {
+        node for node in all_nodes
+        if outdeg[node] == 0 or indeg[node] == 0}
+    excluded_nodes = {
+        n for n in decision
+        if str(G.nodes[n].get("osmid", "")) in terminus_osm_ids}
+    excluded_tasks = [t for t in tasks
+                      if t["i"] in excluded_nodes or t["j"] in excluded_nodes]
+    tasks = [t for t in tasks if t not in excluded_tasks]
+    decision = decision - excluded_nodes
+    print(f"Excluded {len(excluded_tasks)} terminal-stub tasks at "
+          f"{len(excluded_nodes)} nodes; tasks now {len(tasks)}, "
+          f"decision nodes {len(decision)}")
+
     GC = build_contracted_graph(G, tasks, decision)
     nx.write_graphml(GC, OSM_CONTRACTED_PATH)
     print(f"Saved contracted graph to {OSM_CONTRACTED_PATH}")
 
     save_tasks_csv(tasks, TASKS_CSV)
     save_nodes_csv(GC, NODES_CSV)
-    verify(streets, tasks, GC)
+    verify(streets, tasks, GC, excluded_tasks,
+           [str(G.nodes[n].get("osmid", "")) for n in sorted(excluded_nodes)])
 
 
 if __name__ == "__main__":
