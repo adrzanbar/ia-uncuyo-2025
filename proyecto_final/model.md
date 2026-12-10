@@ -77,8 +77,11 @@ El umbral $v^{*}$ separa el avance detenido del servicio puerta a puerta del tra
 | $x^{t}_{ij}$ | $\{0,1\}$ | El viaje $t$ recorre el arco $(i,j)$ |
 | $s^{t}_{a}$ | $\{0,1\}$ | El viaje $t$ sirve la tarea $\tau(a)$ recorriendo el arco $a\in A_R$ |
 | $u^{t}_{ij}$ | $\mathbb{R}_{\ge 0}$ | Carga transportada en el viaje $t$ sobre $(i,j)$, incluida la recogida en ese mismo arco |
+| $\bar u^{t}_{ij}$ | $\mathbb{R}_{\ge 0}$ | Carga media transportada en el viaje $t$ sobre $(i,j)$ |
 
 El subíndice único abrevia: $x^{t}_{a}$ y $u^{t}_{a}$ denotan $x^{t}_{ij}$ y $u^{t}_{ij}$ para $a=(i,j)$.
+
+La carga media de un arco de servicio promedia la carga de entrada y la de salida: $\bar u^{t}_{a}=u^{t}_{a}-\frac{1}{2}q_{\tau(a)}s^{t}_{a}$ para $a\in A_R$. Sobre un arco de circulación $a\in A\setminus A_R$ la carga permanece constante y $\bar u^{t}_{a}=u^{t}_{a}$.
 
 ## 4. Objetivos
 
@@ -93,10 +96,10 @@ $$
 **Emisiones de CO₂:**
 
 $$
-\min\ f_2=\varepsilon_{\mathrm{CO_2}}\sum_{t\in T}\ \sum_{(i,j)\in A} c_{ij}\left[\,f^{\text{vac}}_{\rho(i,j)}+\frac{u^{t}_{ij}}{Q}\left(f^{\text{lleno}}_{\rho(i,j)}-f^{\text{vac}}_{\rho(i,j)}\right)\right]x^{t}_{ij}
+\min\ f_2=\varepsilon_{\mathrm{CO_2}}\sum_{t\in T}\ \sum_{(i,j)\in A} c_{ij}\left[\,f^{\text{vac}}_{\rho(i,j)}+\frac{\bar u^{t}_{ij}}{Q}\left(f^{\text{lleno}}_{\rho(i,j)}-f^{\text{vac}}_{\rho(i,j)}\right)\right]x^{t}_{ij}
 $$
 
-La restricción (5) garantiza $u^{t}_{ij}\le Q$ sobre todo arco utilizado, de manera que la fracción $u^{t}_{ij}/Q$ pertenece a $[0,1]$ y el corchete interpola entre el consumo en vacío y el consumo a plena carga.
+La restricción (5) garantiza $u^{t}_{ij}\le Q$ sobre todo arco utilizado. La carga media $\bar u^{t}_{ij}$ —promedio entre la carga de entrada y la de salida del arco— pertenece también a $[0,Q]$, de manera que $\bar u^{t}_{ij}/Q$ pertenece a $[0,1]$ y el corchete interpola entre el consumo en vacío y el consumo a plena carga.
 
 Un vehículo que descarga antes transporta menos carga media y consume menos por kilómetro; cada descarga anticipada suma un viaje de retorno al depósito y un recorrido de salida, que agregan kilómetros. $f_1$ mide esos kilómetros y $f_2$ los compensa en parte con la menor carga transportada. El frente de Pareto reúne las soluciones no dominadas.
 
@@ -105,17 +108,17 @@ Un vehículo que descarga antes transporta menos carga media y consume menos por
 El consumo de combustible de un arco es una **tasa lineal en la carga**, con un par de coeficientes por régimen de velocidad (Xiao et al., 2012):
 
 $$
-F^{t}_{ij}=c_{ij}\left[\,f^{\text{vac}}_{\rho(i,j)}+\frac{u^{t}_{ij}}{Q}\left(f^{\text{lleno}}_{\rho(i,j)}-f^{\text{vac}}_{\rho(i,j)}\right)\right]\quad[\text{L}]
+F^{t}_{ij}=c_{ij}\left[\,f^{\text{vac}}_{\rho(i,j)}+\frac{\bar u^{t}_{ij}}{Q}\left(f^{\text{lleno}}_{\rho(i,j)}-f^{\text{vac}}_{\rho(i,j)}\right)\right]\quad[\text{L}]
 $$
 
-Las emisiones del arco son $E^{t}_{ij}=\varepsilon_{\mathrm{CO_2}}\,F^{t}_{ij}$, y $f_2=\sum_{t}\sum_{(i,j)}E^{t}_{ij}$.
+Las emisiones del arco son $E^{t}_{ij}=\varepsilon_{\mathrm{CO_2}}\,F^{t}_{ij}$, y $f_2=\sum_{t}\sum_{(i,j)}E^{t}_{ij}$. El consumo de un arco de servicio usa su carga media $\bar u^{t}_{a}$: la carga crece en forma continua a lo largo del arco, entre la entrada $u^{t}_{a}-q_{\tau(a)}s^{t}_{a}$ y la salida $u^{t}_{a}$. Un arco de circulación transporta carga constante, con $\bar u^{t}_{a}=u^{t}_{a}$.
 
 La función tiene cuatro propiedades:
 
 - **Lineal en la carga.** El consumo marginal por unidad de carga es constante dentro de cada régimen.
 - **Dos regímenes de velocidad.** El umbral $v^{*}$ selecciona cuál se aplica a cada arco.
 - **Creciente en la carga.** Con $f^{\text{lleno}}_{r}\ge f^{\text{vac}}_{r}$, transportar más aumenta el consumo.
-- **Consumo en vacío.** Con $u^{t}_{ij}=0$, el consumo por unidad de distancia es $f^{\text{vac}}_{r}$.
+- **Consumo en vacío.** Con $\bar u^{t}_{ij}=0$, el consumo por unidad de distancia es $f^{\text{vac}}_{r}$.
 
 ## 6. Restricciones
 
@@ -167,7 +170,7 @@ $$
 - **(2)** Todo viaje que entra a un nodo sale de él.
 - **(3)** Cada viaje es un recorrido cerrado que empieza y termina en el depósito; la igualdad entre salidas y regresos es lo que lo cierra.
 - **(4)** El servicio va acompañado del recorrido: un arco servido se recorre. Un arco puede además recorrerse para trasladarse entre zonas.
-- **(5)** La cota rige la carga acumulada del viaje completo: como la carga crece con (6) y vuelve a cero al salir del depósito, un viaje recolecta a lo sumo $Q$. La misma cota da sentido a la fracción $u^{t}_{ij}/Q$ del objetivo $f_2$.
+- **(5)** La cota rige la carga acumulada del viaje completo: como la carga crece con (6) y vuelve a cero al salir del depósito, un viaje recolecta a lo sumo $Q$. La misma cota acota la carga media de cada arco y da sentido a la fracción $\bar u^{t}_{ij}/Q$ del objetivo $f_2$.
 - **(6)** La carga crece a lo largo del recorrido: lo recolectado en un arco se suma a lo que el vehículo lleva, y $f_2$ mide la carga real de cada tramo.
 - **(7)** Condición inicial de (6) en cada viaje: el vehículo sale del depósito descargado y empieza a cargar en el primer tramo servido. Al volver, descarga lo último recolectado.
 
@@ -200,6 +203,7 @@ La cantidad de viajes es una variable del modelo: resulta de la demanda total y 
 | $x^{t}_{ij}$ | variable | Recorrido |
 | $s^{t}_{a}$ | variable | Servicio |
 | $u^{t}_{ij}$ | variable | Carga transportada |
+| $\bar u^{t}_{ij}$ | variable | Carga media transportada |
 | $f_1$, $f_2$ | objetivos | VKT y CO₂ |
 
 ## 8. Supuestos

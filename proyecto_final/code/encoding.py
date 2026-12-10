@@ -2,7 +2,7 @@
 """
 Feasible-prefix encoding of a complete GACARP solution in one vector.
 
-Layout (all values in [0, 1)):
+Layout (all values in [0, 1]):
 
   x = [order keys (n) | trip-fraction keys (n - 1)]
 
@@ -46,6 +46,15 @@ class Instance:
     def __init__(self, data_dir=DATA_DIR):
         self.tasks = pd.read_csv(Path(data_dir) / "tasks.csv").sort_values("task_id")
         demand = pd.read_csv(Path(data_dir) / "tasks_demand.csv").sort_values("task_id")
+        # Arrays below are indexed positionally by task_id, so both tables
+        # must carry the same contiguous ids 0..n-1 in the same order.
+        if not (
+            np.array_equal(self.tasks.task_id.values, demand.task_id.values)
+            and np.array_equal(
+                self.tasks.task_id.values, np.arange(len(self.tasks)))
+        ):
+            raise ValueError(
+                "tasks.csv and tasks_demand.csv must share task_id values 0..n-1")
         self.kg = demand.kg.values
         self.n = len(self.tasks)
         self.task_i = self.tasks.i.values
