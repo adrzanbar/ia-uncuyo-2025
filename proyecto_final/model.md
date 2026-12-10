@@ -152,7 +152,7 @@ $$
 u^{t}_{ij}\le Q\,x^{t}_{ij} \qquad \forall (i,j)\in A,\ \forall t\in T \tag{5}
 $$
 
-**Acumulación de carga.** La carga aumenta en cada nodo por lo recolectado en los arcos de servicio que allí comienzan:
+**Balance de carga.** La diferencia entre la carga que sale y la que entra a un nodo es lo recolectado en los arcos de servicio que allí comienzan:
 
 $$
 \sum_{j:(i,j)\in A} u^{t}_{ij}-\sum_{j:(j,i)\in A} u^{t}_{ji}=\sum_{a\in A_R:\ \text{cola}(a)=i} q_{\tau(a)}\,s^{t}_{a} \qquad \forall i\in V,\ \forall t\in T \tag{6}
