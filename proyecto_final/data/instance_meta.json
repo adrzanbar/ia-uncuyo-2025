@@ -1,0 +1,93 @@
+{
+  "generated_at_utc": "2026-12-10T03:44:14.482414+00:00",
+  "matrix_layout": {
+    "indices_0_to_n-1": "decision nodes in nodes.csv row order",
+    "index_n": "depot (external node)",
+    "shape": [
+      2716,
+      2716
+    ],
+    "dtype": "float32"
+  },
+  "graphs": {
+    "service_graph": "osm_filtered.graphml (network module, task streets)",
+    "travel_graph": "osm_driving.graphml merged with wider-area download (all drivable roads; used for every matrix entry)",
+    "travel_nodes": 18954,
+    "travel_bbox_west_south_east_north": [
+      -69.02,
+      -32.95,
+      -68.7,
+      -32.7
+    ],
+    "external_osmnx_version": "2.2.0"
+  },
+  "depot": {
+    "name": "Planta El Borboll\u00f3n",
+    "lat": -32.7816018,
+    "lon": -68.779009,
+    "index": 2715,
+    "snap_node_osm_id": "7140122041",
+    "snap_offset_m": 451.1070758498615
+  },
+  "instance": {
+    "n_decision_nodes": 2715,
+    "n_tasks": 4234,
+    "total_service_km": 440.417,
+    "total_demand_kg": 187660.58399999997,
+    "capacity_kg": 7000.0,
+    "minimum_trips_by_capacity": 27
+  },
+  "validation": {
+    "unreachable_pairs": 24412,
+    "unreachable_share": 0.0033117968858636117,
+    "one_way_only_pairs": 48736,
+    "mutually_reachable_pairs": 3659865,
+    "asymmetry_km": {
+      "mean": 0.1700959972036328,
+      "p50": 0.11394397792869793,
+      "p95": 0.48352421678663315,
+      "max": 4.729808399871078
+    },
+    "undirected_underestimation_km": {
+      "mean": 0.15547473775493503,
+      "p50": 0.09519471011817249,
+      "p95": 0.47688076404737856,
+      "max": 4.729808399871079
+    },
+    "undirected_underestimation_relative": {
+      "mean": 0.03926249006549632,
+      "p50": 0.02022653457510234,
+      "p95": 0.1389720001689033,
+      "max": 0.994810847359943
+    },
+    "pairs_unreachable_directed_but_finite_undirected": 24412,
+    "depot_reachable_out": 2713,
+    "depot_reachable_in": 2708,
+    "depot_distance_km": {
+      "mean": 18.167802810668945,
+      "p50": 17.722991943359375,
+      "p95": 23.192996978759766,
+      "max": 30.55522918701172,
+      "min": 12.919028282165527
+    },
+    "implied_speed_kmh_on_finite_pairs": {
+      "mean": 36.60055477537024,
+      "p50": 37.16524849487631,
+      "p95": 46.15999177581762,
+      "max": 60.000000000000014
+    },
+    "depot_unreachable_from": [
+      2343,
+      2545
+    ],
+    "depot_unreachable_to": [
+      363,
+      2337,
+      2340,
+      2544,
+      2655,
+      2742,
+      2775
+    ]
+  }
+}
