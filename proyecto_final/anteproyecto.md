@@ -13,7 +13,7 @@ En el ruteo vehicular tradicional, el servicio se realiza en ubicaciones puntual
 La recolección domiciliaria en la Capital se realiza puerta a puerta: el camión compactador recorre cada cuadra deteniéndose frente a los domicilios, de modo que la unidad mínima de servicio es el **tramo de calle** y no un punto aislado. Sobre esta estructura aparecen tres características operativas que el modelo debe contemplar:
 
 1. **Carga creciente.** A diferencia de un reparto comercial, el vehículo parte vacío desde el depósito y acumula peso a medida que atiende cuadras.
-2. **Múltiples viajes por capacidad.** La demanda total de la ciudad supera la capacidad de un compactador (7 t), por lo que la recolección se organiza en **múltiples viajes** de ida y vuelta al depósito; descargas anticipadas para reducir emisiones pueden sumar viajes adicionales. La decisión crítica del problema es **cómo particionar los tramos requeridos en esos viajes** y en qué orden servirlos dentro de cada viaje.
+2. **Múltiples viajes por capacidad.** La demanda total de la ciudad supera la capacidad de un compactador, por lo que la recolección se organiza en **múltiples viajes** de ida y vuelta al depósito; descargas anticipadas para reducir emisiones pueden sumar viajes adicionales. La decisión crítica del problema es **cómo particionar los tramos requeridos en esos viajes** y en qué orden servirlos dentro de cada viaje.
 3. **Emisiones contaminantes.** Además de la distancia recorrida, interesa reducir las emisiones de dióxido de carbono (CO₂). Dado que el consumo de combustible aumenta con el peso transportado, el nivel de emisiones en cada tramo depende directamente de la carga acumulada y, por lo tanto, de la estrategia de corte de los viajes.
 
 El problema resultante es un **CARP multi-viaje y bi-objetivo** (Green CARP multi-trip), orientado a minimizar simultáneamente la distancia total recorrida y las emisiones totales de CO₂. En la literatura corresponde al **CARP multi-viaje** (Ulusoy, 1985; Prins, 2004), extendido con un objetivo de emisiones según el modelo de Bektaş y Laporte (2011).
@@ -21,53 +21,53 @@ El problema resultante es un **CARP multi-viaje y bi-objetivo** (Green CARP mult
 ### Objetivos del trabajo
 
 * Formular matemáticamente el CARP multi-viaje bi-objetivo, incorporando restricciones de capacidad y balance de carga.
-* Construir una instancia real y reproducible de la Ciudad de Mendoza a partir de datos públicos, integrando la red vial de *OpenStreetMap* (OSM) y registros censales y municipales.
-* Implementar la representación genética, el decodificador multi-viaje y el modelo de estimación de emisiones.
+* Construir una instancia real y reproducible de la Ciudad de Mendoza a partir de datos públicos.
+* Implementar un enfoque evolutivo multiobjetivo con búsqueda local para el problema.
 * Comparar el desempeño de cinco algoritmos evolutivos multiobjetivo bajo un protocolo experimental uniforme y reproducible.
 
 ### Enfoque
 
 **Optimización bi-objetivo y frente de Pareto.** A diferencia de un algoritmo genético clásico, que optimiza una única función de aptitud (*fitness*) escalar para hallar una solución óptima, aquí los dos objetivos compiten entre sí: descargar el camión antes de llenarlo reduce el peso transportado —y por ende las emisiones de CO₂—, pero incrementa los kilómetros recorridos en **viajes de descarga** (retorno al depósito para vaciar). En consecuencia, no existe una única ruta óptima, sino un conjunto de soluciones de compromiso denominadas **no dominadas** (ninguna puede mejorar un objetivo sin empeorar el otro). El objetivo de la búsqueda es aproximar ese conjunto, conocido como **frente de Pareto**.
 
-**Representación y codificador por prefijos factibles.** Cada individuo se codifica como un único vector real en $[0,1]$: una clave de orden por tramo requerido, cuyo ordenamiento induce el recorrido gigante, y una clave de fracción por viaje potencial —excepto el último— que gobierna los cortes entre viajes. El viaje $k$ toma $1+\lfloor \mathrm{frac}_k\cdot L\rfloor$ tramos, donde $L$ es el prefijo más largo del recorrido restante con carga $\le Q$. Todo vector decodifica a viajes factibles por capacidad, y la traducción del vector a viajes lleva un criterio de costo propio: los cortes —incluidos los retornos anticipados al depósito— quedan representados en el cromosoma y los decide la comparación multiobjetivo sobre las métricas (VKT, CO₂) de la solución decodificada. Las orientaciones de los tramos bidireccionales se ajustan por viaje con una programación dinámica de dos estados (primero las piernas de traslado inalcanzables, luego su distancia total); las orientaciones forman parte de la decodificación y quedan fuera del cromosoma.
+**Representación y codificador por prefijos factibles.** Cada individuo se codifica como un único vector real en $[0,1]$: una clave de orden por tramo requerido, cuyo ordenamiento induce el recorrido gigante, y una clave de fracción por viaje potencial —excepto el último— que gobierna los cortes entre viajes. La capacidad de cada viaje se garantiza por construcción y las orientaciones forman parte de la decodificación. Los cortes —incluidos los retornos anticipados al depósito— quedan representados en el cromosoma y los decide la comparación multiobjetivo sobre las métricas (VKT, CO₂) de la solución decodificada.
 
-**Modelo de emisiones.** El consumo de combustible se modela con un **FCR (Fuel Consumption Rate) lineal en la carga y por regímenes de velocidad** (Xiao et al., 2012): un par L/km vacío/lleno para recolección (stop-and-go a ~6 km/h) y otro par para circulación (~35 km/h), con umbral de régimen a 10 km/h. La función es **lineal en la carga** y **a trozos constante en la velocidad** (dos regímenes), lo que acopla ambos objetivos: descargar antes reduce la fracción de carga —y por tanto el L/km— pero agrega kilómetros de retorno al depósito. Los cuatro coeficientes (vacío/lleno × 2 regímenes) se derivan de la función de consumo energético COPERT Tier 3 del EMEP/EEA Guidebook para camión rígido de 14–20 t (diésel Euro V con SCR, pendiente plana), evaluada en las velocidades representativas de cada régimen y con su dispersión por carga; el CO₂ surge del factor de carbono del diésel del mismo manual.
+**Modelo de emisiones.** El consumo se modela con un **FCR lineal en la carga y por regímenes de velocidad** (Xiao et al., 2012), lo que acopla ambos objetivos: descargar antes reduce la carga transportada —y por tanto el consumo por kilómetro— pero agrega kilómetros de retorno al depósito. Los coeficientes se calibran con factores publicados de consumo y emisiones para camiones de reparto.
 
-**Algoritmos multiobjetivo y búsqueda local.** Sobre el vector real se comparan cinco algoritmos en `pymoo` (NSGA-II, SPEA2, MOEA/D, SMS-EMOA, AGE-MOEA-II), uno por paradigma de selección multiobjetivo, con muestreo, cruzamiento SBX y mutación polinomial estándar de la codificación real; la canonización de las fracciones inactivas (valor 1,0) opera como paso de reparación. A los cinco se les acopla una misma capa de **búsqueda local** sobre los viajes decodificados, con criterio de aceptación por **dominancia de Pareto estricta** (mejora al menos un objetivo sin empeorar el otro), sin pesos, normalización ni escalarización. Se realizará un **estudio de ablación** (con/sin búsqueda local), con vecindad acotada y presupuesto fijo de evaluaciones para sostener el costo computacional en 30 semillas × 5 algoritmos × ablación.
+**Algoritmos multiobjetivo y búsqueda local.** Sobre el vector real se comparan cinco algoritmos multiobjetivo de paradigmas de selección distintos implementados en `pymoo`. A los cinco se les acopla una misma capa de **búsqueda local** sobre los viajes decodificados, con aceptación por **dominancia de Pareto estricta** (mejora al menos un objetivo sin empeorar el otro), sin pesos ni escalarización. Se realizará un **estudio de ablación** (con/sin búsqueda local) con 30 semillas por algoritmo y configuración.
 
 La formulación matemática completa y el proceso detallado de construcción de la instancia se documentarán durante el desarrollo del proyecto.
 
 ### Alcance y limitaciones
 
-**Alcance:** el trabajo constituye una prueba de concepto **medible** sobre la red vial de la Ciudad de Mendoza (tomada como departamento único del área metropolitana), con demanda determinista, un único día de servicio y **sin restricciones de tiempo** (no hay jornada máxima, no hay turnos). Las extensiones con múltiples depósitos o flota heterogénea quedan fuera de alcance por no resultar necesarias para el caso de estudio.
+**Alcance:** el trabajo constituye una prueba de concepto **medible** sobre la red vial de Mendoza, con demanda determinista y sin restricciones temporales de jornada. Las extensiones con múltiples depósitos o flota heterogénea quedan fuera de alcance.
 
-**Limitaciones:** el depósito único es la Planta El Borbollón, punto de descarga de cada viaje, en la formulación clásica multi-viaje del CARP (inicio, retorno entre viajes y reinicio comparten nodo); la identidad de vehículos, los turnos y los traslados desde el predio de pernocte quedan fuera del alcance del modelo; capacidad $Q=7.000$ kg asumida (Iveco Eurocargo+Scorza 15 m³, ~470 kg/m³ compactado, sin ficha oficial); demanda por tramo inferida desde la población por radio censal (Censo 2022) y el tonelaje mensual registrado en la planta, con calibración del total diario; factores de emisión FCR (Xiao et al., 2012) calibrados contra COPERT Tier 3 (EMEP/EEA) para camión rígido de 14–20 t, sin medición local; tiempos de traslado estimados desde las velocidades etiquetadas en OSM y valores por defecto por clase vial; matrices dirigidas de distancia y tiempo sobre el grafo de circulación completo, con validación de alcanzabilidad (inicio y retorno al depósito) y cuantificación del error por no direccionalidad.
+**Limitaciones:** depósito único de descarga en la formulación multi-viaje; vehículos homogéneos con capacidad asumida; demanda estimada desde datos públicos, sin pesaje directo por tramo; consumo calibrado con factores publicados, sin medición local; tiempos de traslado estimados desde la red vial pública.
 
 ### Forma de evaluación
 
-* **Calidad del frente:** HV e IGD frente a referencia (unión no dominada de todos los frentes).
-* **Calidad por objetivo y cota inferior:** mejor VKT y CO₂ vs. cota inferior (longitud obligatoria + retornos mínimos).
-* **Eficiencia:** tiempo, evaluaciones, curva HV vs. evaluaciones, evaluaciones al 95 % HV final, tiempo de pared.
-* **Visual y estadístico:** frente Pareto km vs. CO₂, mapas, boxplots HV (30 semillas).
+* **Calidad del frente:** hipervolumen e IGD frente a una referencia común.
+* **Calidad por objetivo:** mejores valores de VKT y CO₂ alcanzados.
+* **Eficiencia:** tiempo y número de evaluaciones.
+* **Análisis:** frentes de Pareto y comparación estadística entre algoritmos.
 
 **Resultados esperados:** frentes de Pareto con compromiso cuantificable VKT vs. CO₂, comparación reproducible de los 5 algoritmos.
 
 ## Justificación
 
-El problema combina dos fuentes NP-difícil (ruteo por arcos + partición en viajes) en escenario bi-objetivo. La formulación exacta es intratable; heurísticas clásicas no exploran el compromiso km/CO₂. `pymoo` permite comparar rigurosamente sin reimplementar mecanismos base, concentrando el aporte en la formulación con carga creciente, la codificación por prefijos factibles —que hace evolucionables los retornos anticipados y deja el compromiso VKT/CO₂ en manos de la comparación multiobjetivo— y una instancia real reproducible.
+El problema combina dos fuentes NP-difícil (ruteo por arcos + partición en viajes) en escenario bi-objetivo. La formulación exacta es intratable en instancias urbanas y el compromiso distancia/emisiones se aborda con búsqueda multiobjetivo. `pymoo` permite comparar algoritmos sin reimplementar sus mecanismos base, concentrando el aporte en la formulación, la representación y una instancia real reproducible.
 
 ## Listado de actividades a realizar
 
-1. **Revisión bibliográfica:** CARP, CARP multi-viaje, emisiones COPERT Tier 3, algoritmos multiobjetivo. [4d]
-2. **Formulación modelo bi-objetivo:** conjuntos, variables, objetivos, restricciones capacidad y balance de carga. [3d]
-3. **Construcción red vial:** OSM, filtrado, contracción grado 2. [5d]
-4. **Estimación demanda:** radios Censo 2022, metros de calle, calibración El Borbollón. [3d]
-5. **Generación de la instancia:** matrices de distancia y tiempo, georreferenciación del depósito, validación de consistencia y cuantificación del error por no direccionalidad en tramos en vacío. [3d]
-6. **Modelo emisiones:** FCR lineal 2 regímenes (Xiao et al., 2012), calibración COPERT Tier 3, tests monotonía. [3d]
-7. **Codificación por prefijos factibles:** vector real de claves de orden y fracciones de corte, capacidad $Q$ por construcción, orientación por programación dinámica. [6d]
-8. **Búsqueda local:** movimientos sobre viajes decodificados, con dominancia de Pareto estricta y vecindad acotada. [4d]
-9. **Experimentación:** 5 algoritmos, 30 semillas, HV/IGD, pruebas estadísticas, figuras. [5d]
-10. **Cierre:** informe final, `run_all.py` semillas fijas. [4d]
+1. **Revisión bibliográfica:** CARP multi-viaje, emisiones, algoritmos multiobjetivo. [4d]
+2. **Formulación del modelo bi-objetivo.** [3d]
+3. **Construcción de la instancia vial.** [5d]
+4. **Estimación de la demanda.** [3d]
+5. **Generación y validación de la instancia.** [3d]
+6. **Modelo de emisiones.** [3d]
+7. **Codificación de soluciones.** [6d]
+8. **Búsqueda local.** [4d]
+9. **Experimentación y análisis comparativo.** [5d]
+10. **Informe final y reproducibilidad.** [4d]
 
 ## Cronograma estimado (Gantt)
 
@@ -82,12 +82,12 @@ gantt
     A1 Bibliografía                              :a1, 2027-01-09, 4d
     A2 Formulación modelo                        :a2, after a1, 3d
     section Instancia
-    A3 Red OSM y contracción                     :a3, after a1, 5d
-    A4 Demanda censal y calibración              :a4, after a3, 3d
+    A3 Instancia vial                            :a3, after a1, 5d
+    A4 Demanda                                   :a4, after a3, 3d
     A5 Matrices y validación                     :a5, after a4, 3d
     section Modelo
-    A6 Modelo emisiones (COPERT Tier 3)          :a6, after a2, 3d
-    A7 Codificación por prefijos factibles       :a7, after a5 a6, 6d
+    A6 Modelo de emisiones                       :a6, after a2, 3d
+    A7 Codificación                              :a7, after a5 a6, 6d
     A8 Búsqueda local                            :a8, after a7, 4d
     section Experimentación
     A9 Barrido algoritmos y métricas             :a9, after a8, 5d
