@@ -3,7 +3,7 @@
 Download demand inputs: Censo 2022 radios and population for Capital
 (Mendoza), and the monthly waste tonnage series of the City of Mendoza.
 
-Outputs (in ../data/):
+Outputs (in ../../data/):
   censo2022_radios_capital.geojson   radio polygons, EPSG:4326
   censo2022_poblacion_capital.csv    cod_indec, population per radio
   borbollon_mensual.csv              month, tonnes
@@ -20,7 +20,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-DATA_DIR = Path(__file__).parent.parent / "data"
+DATA_DIR = Path(__file__).parent.parent.parent / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
 WFS_URL = "https://geonode.indec.gob.ar/geoserver/wfs"

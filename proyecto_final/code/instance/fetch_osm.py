@@ -16,7 +16,7 @@ from pathlib import Path
 PLACE_NAME = "Mendoza, Capital, Mendoza, Argentina"
 
 # Output paths
-DATA_DIR = Path(__file__).parent.parent / "data"
+DATA_DIR = Path(__file__).parent.parent.parent / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
 OSM_DRIVING_PATH = DATA_DIR / "osm_driving.graphml"
@@ -65,8 +65,8 @@ def filter_network(G):
     """Filter to relevant road types for waste collection."""
     print("Filtering network...")
     
-    # Keep only relevant highway types for waste collection
-    # Exclude motorways, motorway_links, paths, tracks, etc.
+    # Keep arcs whose highway class is in HIGHWAY_FILTER (service classes;
+    # see README "Highway filter criteria").
     relevant_highways = set(HIGHWAY_FILTER)
     
     edges_to_remove = []
@@ -79,10 +79,9 @@ def filter_network(G):
     
     G.remove_edges_from(edges_to_remove)
     
-    # Remove isolated nodes. No connectivity pruning on the service
-    # graph: a service fragment separated only by travel roads (e.g. a
-    # segment between trunk carriageways) is still reachable by truck
-    # on the driving graph, so connectivity is judged there, not here.
+    # Every remaining service street stays in the graph, including
+    # fragments separated in this graph by travel-only roads; those are
+    # reached through the driving graph downstream.
     G.remove_nodes_from(list(nx.isolates(G)))
 
     return G

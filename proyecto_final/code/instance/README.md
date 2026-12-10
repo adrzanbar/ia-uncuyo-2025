@@ -1,0 +1,238 @@
+# Instance generation
+
+Three modules build the problem instance for Mendoza Capital from
+public data, in order. Shared outputs live in `../../data/`.
+
+| Module | Produces | Section |
+|---|---|---|
+| `network/` | Road graphs, tasks, decision nodes | [Network](#network) |
+| `demand/` | Waste demand (kg/day) per task | [Demand](#demand) |
+| `matrices/` | Directed distance/time matrices, depot at El Borbollón | [Matrices](#matrices) |
+
+Install shared dependencies once from any module directory:
+`pip install -r ../../requirements.txt` (from this directory).
+
+## Network
+
+Builds the road graphs of Mendoza Capital from OpenStreetMap: the full
+driving graph (every drivable road, for travelling between tasks), the
+service graph (the highway classes a compactor services, for building
+tasks), and contraction of degree-2 chains into tasks. The driving
+graph retains every drivable road for travelling between tasks; the
+service graph selects the classes that become tasks.
+
+### Run
+
+```bash
+python3 fetch_osm.py    # download and filter
+python3 contract.py     # contraction into tasks
+```
+
+`fetch_osm.py` queries the live OSM service through OSMnx and records
+the query, the retrieval time, and the resulting counts in
+`../../data/osm_meta.json`. `contract.py` reads the filtered graph
+and writes the contracted graph plus the task and node tables.
+
+### Definitions
+
+- **Street**: one road segment between two endpoints. A pair of opposite
+  directed arcs between the same endpoints is one street you can traverse
+  both ways; a single directed arc is a one-way street. Parallel streets
+  between the same endpoints remain separate streets.
+- **Decision node**: a node where the number of incident streets differs
+  from two — an intersection (three or more) or a street end (one).
+- **Task**: a maximal chain of streets through degree-2 nodes, from one
+  decision node to the next. Its length is the sum of its streets. A chain
+  whose legal direction changes along the way is split at the change
+  point, and that point becomes a decision node.
+
+### Highway filter criteria
+
+Included classes are motor roads where a compactor can circulate and
+serve properties along the frontage or reach them by access roads:
+
+- **Through and arterial roads**: `primary`, `secondary`, `tertiary`,
+  `unclassified` — the road-importance hierarchy below motorway/trunk.
+- **Local access roads**: `residential` (access to housing),
+  `living_street` (low-speed residential streets), `service` (access
+  roads and alleys to properties).
+- **Link roads of the included classes** (`primary_link`,
+  `secondary_link`, `tertiary_link`): slip/connector segments at
+  junctions, kept for connectivity.
+
+Excluded classes:
+
+- **`motorway`, `motorway_link`**: restricted-access divided highways;
+  the link roads carry the same restrictions. No stopping or property
+  frontage for collection.
+- **`trunk`, `trunk_link`**: in this network these are the one-way
+  carriageways of RN40 and RP1 (58 arcs, 7.1 km in the recorded
+  snapshot) — divided high-speed roads without door-to-door frontage.
+  Parallel frontage streets are included under the classes above.
+- **Non-motor classes** (footway, cycleway, path, pedestrian, track):
+  already absent from the drivable download.
+
+Class meanings follow the OpenStreetMap Wiki, "Key:highway"
+(https://wiki.openstreetmap.org/wiki/Key:highway, accessed 2026-12-09):
+motorway = restricted-access major divided highway, trunk = most
+important roads that are not motorways, residential = roads serving
+as access to housing, service = access roads to properties,
+`*_link` = slip/connector roads to the corresponding class.
+
+### Process
+
+1. `fetch_osm.py` downloads the drivable network (`network_type="drive"`,
+   simplified) for the place "Mendoza, Capital, Mendoza, Argentina" and
+   saves it whole as the driving graph, with per-arc `length_m`,
+   `speed_kmh`, and `time_h` (speed from the `maxspeed` tag where
+   present, otherwise the class defaults in `DEFAULT_SPEED_KMH` — project
+   assumptions). It then keeps the highway types listed in
+   `HIGHWAY_FILTER` as the service graph, retaining every service
+   street in those classes. A service fragment separated in the
+   service graph by travel-only roads (e.g. a segment between trunk
+   carriageways) remains a service street and is reached through the
+   driving graph in the matrices module.
+2. `contract.py` pairs opposite arcs into streets, walks maximal chains
+   between decision nodes, and checks that every street lands in exactly
+   one task and that total length is preserved. The check is recorded in
+   `../../data/contract_meta.json`.
+
+### Output files (`../../data/`)
+
+| File | Contents |
+|---|---|
+| `osm_driving.graphml` | Full drivable directed graph of the department, with `length_m`, `speed_kmh`, `time_h`, `highway`, `oneway` per arc (travel layer) |
+| `osm_filtered.graphml` | Service graph: highway-filtered directed road graph, same attributes (task layer) |
+| `osm_meta.json` | Source, retrieval time, query parameters, counts, node bounds |
+| `osm_contracted.graphml` | Decision nodes and task arcs; a reverse arc is added for two-way tasks |
+| `tasks.csv` | One row per task: `task_id, i, j, len_m, kg, dir` (`dir` 1 = one-way, 2 = two-way; `kg` written as 0.0) |
+| `nodes.csv` | Decision nodes: `node_id, osm_id, lat, lon` |
+| `contract_meta.json` | Street/task counts, total lengths in both graphs, direction counts, connectivity |
+
+## Demand
+
+Estimates waste generation per task from Censo 2022 population by census
+radio and the monthly tonnage recorded for the city, and calibrates the
+total to that tonnage. Inputs come from `../../data/` (task and node tables
+from the network module); outputs land in `../../data/`.
+
+### Run
+
+```bash
+python3 fetch_inputs.py      # radios, population, tonnage series
+python3 allocate_demand.py   # allocation and calibration
+```
+
+### Definitions
+
+- **Census radio**: the smallest enumeration unit of Censo 2022, coded
+  with nine digits (province, department, fraction, radio). The 210
+  radios of the Capital department tile the department.
+- **Radio demand**: radio population multiplied by a per-capita
+  generation rate in kg/day.
+- **Task demand**: the share of a radio's demand corresponding to the
+  street length of the task inside that radio. Within a radio, homes are
+  taken as evenly spread along street frontage, so length is the share
+  weights; density differences come from the radios' populations. A task
+  crossing a radio boundary contributes its length in each radio it
+  touches; the pieces add up to the task's demand. Street pieces outside
+  every radio take the demand rate of the nearest radio.
+- **Daily target**: mean daily tonnage over the reference period
+  (January 2023 – December 2024, 731 days) from the monthly series.
+- **Calibration**: one scale factor applied to all task demands so the
+  total equals the daily target. The implied per-capita rate before
+  scaling and the scale factor are recorded in the metadata.
+
+### Sources
+
+Recorded with retrieval time and counts in `../../data/demand_sources.json`:
+
+| Input | Source |
+|---|---|
+| Radio polygons | INDEC GeoNode, layer `geonode:radios_censales2` (WFS), filtered to Mendoza / Capital |
+| Population per radio | INDEC, Censo 2022 bases distributed by datos.gob.ar (`50-mendoza-2022.zip`), variable `PERSONA_P02` summed per radio |
+| Monthly tonnage | Municipalidad de la Ciudad de Mendoza open data portal, CKAN dataset `residuos`, resource "Total Residuos 2025" |
+
+### Output files (`../../data/`)
+
+| File | Contents |
+|---|---|
+| `censo2022_radios_capital.geojson` | 210 radio polygons of Capital, EPSG:4326, with `cod_indec` |
+| `censo2022_poblacion_capital.csv` | `cod_indec, population` per radio |
+| `borbollon_mensual.csv` | `month, tonnes` monthly series as published |
+| `demand_sources.json` | Source URLs, retrieval time, counts, code-set differences |
+| `tasks_demand.csv` | `task_id, kg, radio_id` — demand per task and its principal radio |
+| `demand_allocation.json` | Reference period and target, total population, implied per-capita rate, calibration factor and final total, allocation counts |
+
+Radio 500071611 has enumerated population 0, so its 3 tasks carry
+`kg = 0.0`. Radio 500071002 (1,137 residents) has 0 m of filtered
+street pieces, so its implied share enters the calibrated total
+through the scale factor. Both facts are recorded in
+`demand_allocation.json`.
+
+## Matrices
+
+Builds directed distance and time matrices between the decision nodes of
+the road network, plus an external depot node at the El Borbollón
+disposal plant. Inputs come from `../../data/` (network and demand
+outputs); matrices and metadata land in `../../data/`.
+
+### Two graph layers
+
+- **Service graph** (`osm_filtered.graphml`, network module): the
+  streets that become tasks, selected by highway class (frontage
+  classes a compactor services door-to-door).
+- **Travel graph** (this module): every drivable road, used for all
+  routing between tasks and to/from the depot. Built by merging the
+  Capital driving graph (`osm_driving.graphml`: all drivable roads in
+  the department, trunk carriageways present as travel arcs) with a
+  wider-area download around the plant, so depot routes through Las
+  Heras and neighboring streets are available too. Roads outside the
+  service classes remain available here for travelling.
+
+### Run
+
+```bash
+python3 build_matrices.py
+```
+
+The first run downloads the wider-area road graph through OSMnx
+(cached under `../../data/osm_cache/` afterwards). The download rectangle
+(west −69.02, south −32.95, east −68.70, north −32.70) encloses the
+Capital driving bounds and the plant point with margins of roughly
+3 km west, 5 km south, 7 km east and 9 km north, so connecting roads
+through Las Heras are included.
+
+### Definitions
+
+- **Matrix entries** are directed shortest paths on the travel graph
+  between decision nodes. Distance uses arc length; time uses arc
+  travel time (tagged `maxspeed` where present, otherwise the class
+  defaults recorded in the network module). One-way streets are
+  respected, including trunk carriageways as travel-only arcs.
+- **Depot**: Planta El Borbollón (RP32, Las Heras), the disposal plant
+  where trips unload. It sits outside the Capital network, so it is
+  added as an external node snapped to its nearest graph node (offset
+  recorded in the metadata). A trip starts and ends at the plant, its
+  unloading point; the represented legs run plant → collection →
+  plant, with vehicle identity and shifts outside the model's scope.
+- **Matrix layout**: shape `(n+1) x (n+1)` for `n` decision nodes.
+  Indices `0..n-1` follow `nodes.csv` row order; index `n` is the
+  depot. Values are kilometres and hours, float32; unreachable pairs
+  are `inf`.
+
+### Validation recorded in `instance_meta.json`
+
+- Unreachable directed pairs and their share; pairs reachable in
+  exactly one direction; asymmetry over mutually reachable pairs.
+- Depot reachability in both directions, with the lists of decision
+  nodes that cannot be reached from the depot or cannot reach it
+  on the travel graph.
+- Non-directionality error: directed distances against shortest paths
+  on the underlying undirected travel graph — share and size of the
+  underestimation an undirected matrix would commit, and pairs that
+  are unreachable directed but finite undirected.
+- Implied speeds (distance matrix over time matrix) as a coherence
+  check between the two matrices.
+- Instance totals: service kilometres, demand kilograms from the
+  demand module, capacity, and minimum trips by capacity.
