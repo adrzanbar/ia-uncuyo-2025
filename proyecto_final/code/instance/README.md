@@ -86,22 +86,33 @@ as access to housing, service = access roads to properties,
    saves it whole as the driving graph, with per-arc `length_m`,
    `speed_kmh`, and `time_h` (speed from the `maxspeed` tag where
    present, otherwise the class defaults in `DEFAULT_SPEED_KMH` — project
-   assumptions). It then keeps the highway types listed in
-   `HIGHWAY_FILTER` as the service graph, retaining every service
-   street in those classes. A service fragment separated in the
-   service graph by travel-only roads (e.g. a segment between trunk
-   carriageways) remains a service street and is reached through the
-   driving graph in the matrices module.
+   assumptions). It also downloads the drivable network of a wider
+   rectangle around the department (west −69.02, south −32.95,
+   east −68.70, north −32.70) saved as `osm_wide_driving.graphml`, so
+   streets continuing past the department boundary are represented
+   when termini are classified in step 2. It then keeps the highway
+   types listed in `HIGHWAY_FILTER` as the service graph, retaining
+   every service street in those classes. A service fragment
+   separated in the service graph by travel-only roads (e.g. a
+   segment between trunk carriageways) remains a service street and
+   is reached through the driving graph in the matrices module.
 2. `contract.py` pairs opposite arcs into streets, walks maximal chains
    between decision nodes, and checks that every street lands in exactly
-   one task and that total length is preserved. The check is recorded in
-   `../../data/contract_meta.json`.
+   one task and that total length is preserved. Service streets
+   incident to a terminus of the merged drivable network (Capital
+   driving graph plus wider-area graph; a node with no outgoing or no
+   incoming drivable arc — a truck cannot both enter and leave it)
+   are excluded from the tasks; those streets remain in the driving
+   graphs for travelling, and the excluded nodes are recorded in the
+   metadata.
+   The check is recorded in `../../data/contract_meta.json`.
 
 ### Output files (`../../data/`)
 
 | File | Contents |
 |---|---|
 | `osm_driving.graphml` | Full drivable directed graph of the department, with `length_m`, `speed_kmh`, `time_h`, `highway`, `oneway` per arc (travel layer) |
+| `osm_wide_driving.graphml` | Drivable graph of the wider rectangle (department + plant surroundings), same attributes; used for terminus classification and depot routes |
 | `osm_filtered.graphml` | Service graph: highway-filtered directed road graph, same attributes (task layer) |
 | `osm_meta.json` | Source, retrieval time, query parameters, counts, node bounds |
 | `osm_contracted.graphml` | Decision nodes and task arcs; a reverse arc is added for two-way tasks |
@@ -270,3 +281,4 @@ rows):
 https://copert.emisia.com/wp-content/uploads/2025/10/1.A.3.b.i-iv-Road-transport-2025.pdf
 and https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/1-energy/1-a-combustion/1-a-3-b-i-1
 (accessed 2026-12-10).
+

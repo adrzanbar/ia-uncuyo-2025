@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-10T03:44:14.482414+00:00",
+  "generated_at_utc": "2026-12-10T06:32:09.562765+00:00",
   "matrix_layout": {
     "indices_0_to_n-1": "decision nodes in nodes.csv row order",
     "index_n": "depot (external node)",
     "shape": [
-      2716,
-      2716
+      2707,
+      2707
     ],
     "dtype": "float32"
   },
@@ -25,22 +25,22 @@
     "name": "Planta El Borboll\u00f3n",
     "lat": -32.7816018,
     "lon": -68.779009,
-    "index": 2715,
+    "index": 2706,
     "snap_node_osm_id": "7140122041",
     "snap_offset_m": 451.1070758498615
   },
   "instance": {
-    "n_decision_nodes": 2715,
-    "n_tasks": 4234,
-    "total_service_km": 440.417,
-    "total_demand_kg": 187660.58399999997,
+    "n_decision_nodes": 2706,
+    "n_tasks": 4224,
+    "total_service_km": 439.9762,
+    "total_demand_kg": 187660.577,
     "capacity_kg": 7000.0,
     "minimum_trips_by_capacity": 27
   },
   "validation": {
-    "unreachable_pairs": 24412,
-    "unreachable_share": 0.0033117968858636117,
-    "one_way_only_pairs": 48736,
+    "unreachable_pairs": 0,
+    "unreachable_share": 0.0,
+    "one_way_only_pairs": 0,
     "mutually_reachable_pairs": 3659865,
     "asymmetry_km": {
       "mean": 0.1700959972036328,
@@ -49,45 +49,34 @@
       "max": 4.729808399871078
     },
     "undirected_underestimation_km": {
-      "mean": 0.15547473775493503,
-      "p50": 0.09519471011817249,
-      "p95": 0.47688076404737856,
+      "mean": 0.15542023387371326,
+      "p50": 0.09519471011817204,
+      "p95": 0.47668284381283943,
       "max": 4.729808399871079
     },
     "undirected_underestimation_relative": {
-      "mean": 0.03926249006549632,
-      "p50": 0.02022653457510234,
-      "p95": 0.1389720001689033,
+      "mean": 0.03924416622434598,
+      "p50": 0.020206432687901035,
+      "p95": 0.13900172330077107,
       "max": 0.994810847359943
     },
-    "pairs_unreachable_directed_but_finite_undirected": 24412,
-    "depot_reachable_out": 2713,
-    "depot_reachable_in": 2708,
+    "pairs_unreachable_directed_but_finite_undirected": 0,
+    "depot_reachable_out": 2706,
+    "depot_reachable_in": 2706,
     "depot_distance_km": {
-      "mean": 18.167802810668945,
-      "p50": 17.722991943359375,
-      "p95": 23.192996978759766,
+      "mean": 18.16489028930664,
+      "p50": 17.71694564819336,
+      "p95": 23.193693161010742,
       "max": 30.55522918701172,
       "min": 12.919028282165527
     },
     "implied_speed_kmh_on_finite_pairs": {
-      "mean": 36.60055477537024,
-      "p50": 37.16524849487631,
-      "p95": 46.15999177581762,
+      "mean": 36.59857318152967,
+      "p50": 37.164370647506935,
+      "p95": 46.15243190813524,
       "max": 60.000000000000014
     },
-    "depot_unreachable_from": [
-      2343,
-      2545
-    ],
-    "depot_unreachable_to": [
-      363,
-      2337,
-      2340,
-      2544,
-      2655,
-      2742,
-      2775
-    ]
+    "depot_unreachable_from": [],
+    "depot_unreachable_to": []
   }
 }

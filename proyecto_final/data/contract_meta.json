@@ -1,15 +1,28 @@
 {
   "n_streets_filtered": 4297,
   "streets_total_length_km": 440.419,
-  "n_tasks": 4234,
-  "n_decision_nodes": 2715,
-  "tasks_total_length_km": 440.417,
+  "n_tasks": 4224,
+  "n_decision_nodes": 2706,
+  "tasks_total_length_km": 439.976,
+  "excluded_terminal_tasks": 10,
+  "excluded_terminal_length_m": 440.8,
+  "excluded_terminal_node_osm_ids": [
+    "1085863428",
+    "11694811122",
+    "13444254716",
+    "14331701691",
+    "6061596877",
+    "6061596881",
+    "6061597886",
+    "9488306564",
+    "9488306565"
+  ],
   "length_difference_m": 2.2,
   "dir_counts": {
-    "1": 1973,
+    "1": 1963,
     "2": 2261
   },
-  "avg_task_length_m": 104.0,
+  "avg_task_length_m": 104.2,
   "weakly_connected_contracted": false,
   "isolated_nodes_contracted": 0
 }
