@@ -2,7 +2,7 @@
 
 **Código del proyecto:** GACARP (*Genetic Algorithms for the Capacitated Arc Routing Problem*)
 **Integrantes:** Adrián Zangla
-**Fecha:** 09/01/2027
+**Fecha:** 10/12/2026
 
 ## Descripción
 
