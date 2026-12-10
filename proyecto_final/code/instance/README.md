@@ -236,3 +236,37 @@ through Las Heras are included.
   check between the two matrices.
 - Instance totals: service kilometres, demand kilograms from the
   demand module, capacity, and minimum trips by capacity.
+
+## Emissions
+
+`../emissions.py` models fuel consumption and CO₂ for any leg or trip
+on this instance. Run it from `code/` (`python3 emissions.py`): it
+prints the derived coefficients and runs the monotonicity and validity
+checks.
+
+- **Regimes**: arc speed at or below 10 km/h is the collection regime
+  (stop-and-go service); above it is the circulation regime.
+  Representative speeds are 6 km/h (collection) and 35 km/h
+  (circulation, the instance's median implied speed).
+- **Fuel rate**: linear in transported load within each regime.
+  Coefficients (L/km, empty / half / full) are derived from the COPERT
+  Tier 3 energy-consumption function for rigid 14–20 t diesel trucks
+  (Euro V, SCR, flat slope) at the representative speeds, with the
+  COPERT load spread around half load (empty ×0.869, full ×1.133):
+  collection 0.574 / 0.661 / 0.749; circulation 0.225 / 0.259 / 0.294.
+  Conversion chain: MJ/km ÷ 42.7 MJ/kg ÷ 0.835 kg/L; CO₂ at
+  3.180 kg per kg of diesel (2.655 kg/L).
+- **Leg integration**: load grows linearly along a service leg, so its
+  mean load is load-before + gained/2; travel legs keep a constant
+  load, and the return leg to the plant carries the accumulated load.
+- **Validity**: COPERT function range 5–75 km/h; loads 0–7,000 kg
+  (assumed compactor capacity).
+
+Sources: EMEP/EEA Emission Inventory Guidebook 2023, chapter
+1.A.3.b.i–iv Road transport (equation 25, Tier 1 diesel carbon factor
+3.180 kg/kg, Tier 2 fuel/energy table), and its Appendix 4 emission
+factor dataset (HOT_EMISSIONS_PARAMETERS, rigid 14–20 t diesel EC
+rows):
+https://copert.emisia.com/wp-content/uploads/2025/10/1.A.3.b.i-iv-Road-transport-2025.pdf
+and https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/1-energy/1-a-combustion/1-a-3-b-i-1
+(accessed 2026-12-10).
