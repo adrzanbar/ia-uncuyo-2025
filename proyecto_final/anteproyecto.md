@@ -20,7 +20,7 @@ El problema resultante es un **CARP multi-viaje y bi-objetivo** (Green CARP mult
 
 ### Objetivos del trabajo
 
-* Formular matemáticamente el CARP multi-viaje bi-objetivo, incorporando restricciones de capacidad y balance de carga.
+* Formular matemáticamente el CARP multi-viaje bi-objetivo, incorporando restricciones de capacidad y de acumulación de carga.
 * Construir una instancia real y reproducible de la Ciudad de Mendoza a partir de datos públicos.
 * Implementar un enfoque evolutivo multiobjetivo con búsqueda local para el problema.
 * Comparar el desempeño de cinco algoritmos evolutivos multiobjetivo bajo un protocolo experimental uniforme y reproducible.
