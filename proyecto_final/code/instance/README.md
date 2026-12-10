@@ -5,12 +5,12 @@ public data, in order. Shared outputs live in `../../data/`.
 
 | Module | Produces | Section |
 |---|---|---|
-| `network/` | Road graphs, tasks, decision nodes | [Network](#network) |
-| `demand/` | Waste demand (kg/day) per task | [Demand](#demand) |
-| `matrices/` | Directed distance/time matrices, depot at El Borbollón | [Matrices](#matrices) |
+| `fetch_osm.py`, `contract.py` | Road graphs, tasks, decision nodes | [Network](#network) |
+| `fetch_inputs.py`, `allocate_demand.py` | Waste demand (kg/day) per task | [Demand](#demand) |
+| `build_matrices.py` | Directed distance/time matrices, depot at El Borbollón | [Matrices](#matrices) |
 
-Install shared dependencies once from any module directory:
-`pip install -r ../../requirements.txt` (from this directory).
+Install shared dependencies once from this directory:
+`pip install -r ../../requirements.txt`.
 
 ## Network
 
@@ -32,6 +32,10 @@ python3 contract.py     # contraction into tasks
 the query, the retrieval time, and the resulting counts in
 `../../data/osm_meta.json`. `contract.py` reads the filtered graph
 and writes the contracted graph plus the task and node tables.
+`fetch_osm.py` also writes `../../data/osm_wide_driving.graphml`, which
+`contract.py` reads to classify termini, so the two scripts run in
+this order. OSMnx responses are cached in `../../data/osm_cache/`;
+reruns reuse the cache.
 
 ### Definitions
 
@@ -285,7 +289,7 @@ and https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/p
 ## Encoding
 
 `../encoding.py` represents a complete solution as one vector of
-values in [0, 1): order keys for the giant tour and trip-fraction
+values in [0, 1]: order keys for the giant tour and trip-fraction
 keys for the cuts. Run it from `code/` (`python3 encoding.py`) for
 the built-in checks on this instance.
 
